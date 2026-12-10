@@ -16,7 +16,7 @@
 
     <StackPanel>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[MegaDonors]}"
+        <controls:MairaGroupBox Label="{Binding Localization[MegaDonors]}"
                                 SubLabel="❤️❤️❤️❤️❤️">
 
             <StackPanel>
@@ -111,7 +111,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[SuperDonors]}"
+        <controls:MairaGroupBox Label="{Binding Localization[SuperDonors]}"
                                 SubLabel="❤️❤️❤️">
 
             <UniformGrid Columns="3">
@@ -162,7 +162,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Donors]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Donors]}"
                                 SubLabel="❤️">
 
             <UniformGrid Columns="3">

@@ -16,7 +16,7 @@
 
     <StackPanel>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Device]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Device]}"
                                 HelpTopic="advanced/pedals/#device">
 
             <Grid>
@@ -52,7 +52,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[GlobalFrequency]}"
+        <controls:MairaGroupBox Label="{Binding Localization[GlobalFrequency]}"
                                 HelpTopic="advanced/pedals/#frequency">
 
             <Grid>
@@ -103,7 +103,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[GlobalAmplitude]}"
+        <controls:MairaGroupBox Label="{Binding Localization[GlobalAmplitude]}"
                                 HelpTopic="advanced/pedals/#amplitude">
 
             <Grid>
@@ -154,7 +154,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Clutch]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Clutch]}"
                                 HelpTopic="advanced/pedals/#brake-clutch-throttle">
 
             <Grid>
@@ -320,7 +320,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Brake]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Brake]}"
                                 HelpTopic="advanced/pedals/#brake-clutch-throttle">
 
             <Grid>
@@ -482,7 +482,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Throttle]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Throttle]}"
                                 HelpTopic="advanced/pedals/#brake-clutch-throttle">
 
             <Grid>
@@ -644,7 +644,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[GearChangeShiftIntoGear]}"
+        <controls:MairaGroupBox Label="{Binding Localization[GearChangeShiftIntoGear]}"
                                 HelpTopic="advanced/pedals/#gear-change-shift-into-gear">
 
             <Grid>
@@ -694,7 +694,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[GearChangeShiftIntoNeutral]}"
+        <controls:MairaGroupBox Label="{Binding Localization[GearChangeShiftIntoNeutral]}"
                                 HelpTopic="advanced/pedals/#gear-change-shift-into-neutral">
 
             <Grid>
@@ -744,7 +744,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[ABSEngaged]}"
+        <controls:MairaGroupBox Label="{Binding Localization[ABSEngaged]}"
                                 HelpTopic="advanced/pedals/#abs-engaged">
 
             <Grid>
@@ -789,7 +789,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[RPM]}"
+        <controls:MairaGroupBox Label="{Binding Localization[RPM]}"
                                 HelpTopic="advanced/pedals/#rpm">
 
             <Grid>
@@ -829,7 +829,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[ShiftRPM]}"
+        <controls:MairaGroupBox Label="{Binding Localization[ShiftRPM]}"
                                 HelpTopic="advanced/pedals/#shift-rpm">
 
             <Grid>
@@ -874,7 +874,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[WheelLock]}"
+        <controls:MairaGroupBox Label="{Binding Localization[WheelLock]}"
                                 HelpTopic="advanced/pedals/#wheel-lock">
 
             <Grid>
@@ -919,7 +919,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[WheelSpin]}"
+        <controls:MairaGroupBox Label="{Binding Localization[WheelSpin]}"
                                 HelpTopic="advanced/pedals/#wheel-spin">
 
             <Grid>
@@ -964,7 +964,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[ClutchSlip]}"
+        <controls:MairaGroupBox Label="{Binding Localization[ClutchSlip]}"
                                 HelpTopic="advanced/pedals/#clutch-slip">
 
             <Grid>
@@ -1014,7 +1014,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Understeer]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Understeer]}"
                                 HelpTopic="advanced/pedals/#understeer-oversteer-seat-of-pants">
 
             <Grid>
@@ -1065,7 +1065,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Oversteer]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Oversteer]}"
                                 HelpTopic="advanced/pedals/#understeer-oversteer-seat-of-pants">
 
             <Grid>
@@ -1116,7 +1116,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[SeatOfPants]}"
+        <controls:MairaGroupBox Label="{Binding Localization[SeatOfPants]}"
                                 HelpTopic="advanced/pedals/#understeer-oversteer-seat-of-pants">
 
             <Grid>
@@ -1167,7 +1167,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[OtherFeatures]}"
+        <controls:MairaGroupBox Label="{Binding Localization[OtherFeatures]}"
                                 HelpTopic="advanced/pedals/#other-features">
 
             <Grid>

@@ -11,11 +11,11 @@
         mc:Ignorable="d"
         Title="{Binding Localization[AppTitle]}"
         Icon="/Artwork/AppIcon/maira-universal.ico"
-        MinWidth="550"
+        MinWidth="760"
         MinHeight="350"
-        Width="1100"
-        Height="750"
-        d:Height="750"
+        Width="1280"
+        Height="800"
+        d:Height="800"
         ResizeMode="CanResizeWithGrip"
         WindowStyle="SingleBorderWindow"
         Closed="Window_Closed"
@@ -48,8 +48,7 @@
                         Executed="OpenHelp_Executed" />
     </Window.CommandBindings>
 
-    <Grid x:Name="Grid"
-          Margin="0,0,0,20">
+    <Grid x:Name="Grid">
 
         <Grid.LayoutTransform>
             <ScaleTransform x:Name="RootScaleTransform"
@@ -57,31 +56,30 @@
                             ScaleY="{Binding Settings.AppUIScale}" />
         </Grid.LayoutTransform>
 
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto" />
-            <RowDefinition Height="*" />
-        </Grid.RowDefinitions>
+        <!-- sidebar on the left, the selected page on the right -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"
+                              MinWidth="230"
+                              MaxWidth="300" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
 
-        <Grid Grid.Row="0"
-              Margin="20">
+        <controls:MairaNavigationSidebar x:Name="NavigationSidebar"
+                                         Grid.Column="0" />
 
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="20" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="20" />
-                <ColumnDefinition Width="*" />
-            </Grid.ColumnDefinitions>
+        <Grid Grid.Column="1">
 
-            <controls:MairaAppMenuButton x:Name="AppMenuButton"
-                                         Grid.Column="0"
-                                         VerticalAlignment="Center"
-                                         HorizontalAlignment="Left" />
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
 
-            <Grid Grid.Column="2"
-                  VerticalAlignment="Center">
-                
+            <Grid Grid.Row="0"
+                  Margin="30,20,20,4">
+
                 <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
@@ -89,18 +87,16 @@
                 <TextBlock x:Name="PageName_TextBlock"
                            Grid.Column="0"
                            Style="{StaticResource MairaTextBlockStyle}"
-                           FontSize="40"
+                           FontSize="32"
                            VerticalAlignment="Center"
-                           Foreground="#979797"
-                           Text="{Binding ElementName=AppMenuPopup, Path=SelectedAppPageText, Mode=OneWay}"
-                           PreviewMouseLeftButtonDown="PageName_TextBlock_PreviewMouseLeftButtonDown"
-                           Cursor="Hand" />
+                           TextTrimming="CharacterEllipsis"
+                           Text="{Binding ElementName=NavigationSidebar, Path=SelectedAppPageText, Mode=OneWay}" />
 
                 <Button Grid.Column="1"
                         Style="{StaticResource HelpIconCommandMixin}"
                         CommandParameter="{Binding ElementName=Root, Path=(classes:HelpService.HelpTopic)}"
                         VerticalAlignment="Center"
-                        Margin="20,0,0,0">
+                        Margin="12,0,0,0">
 
                     <Button.Visibility>
                         <MultiBinding Converter="{StaticResource HelpIconVisibility}">
@@ -110,43 +106,29 @@
                     </Button.Visibility>
 
                 </Button>
+
+                <controls:MairaStatusBar x:Name="StatusBar"
+                                         Grid.Column="3"
+                                         Margin="20,0,0,0"
+                                         HorizontalAlignment="Right"
+                                         VerticalAlignment="Center"
+                                         Click="StatusBar_Click"
+                                         d:StatusText1="Mazda MX-5 Cup"
+                                         d:StatusText2="Virginia International Raceway"
+                                         d:StatusText3="Grand Course"
+                                         d:StatusText4="Dry" />
+
             </Grid>
 
-            <controls:MairaStatusBar x:Name="StatusBar"
-                                     Grid.Column="4"
-                                     HorizontalAlignment="Right"
-                                     VerticalAlignment="Center"
-                                     Click="StatusBar_Click"
-                                     d:StatusText1="Mazda MX-5 Cup"
-                                     d:StatusText2="Virginia International Raceway"
-                                     d:StatusText3="Grand Course"
-                                     d:StatusText4="Dry" />
+            <ScrollViewer x:Name="AppPage_ScrollViewer"
+                          Grid.Row="1"
+                          VerticalScrollBarVisibility="Auto">
 
-        </Grid>
+                <ContentControl x:Name="AppPage_ContentControl"
+                                Content="{Binding ElementName=NavigationSidebar, Path=SelectedAppPageUserControl}"
+                                Margin="30,0,30,60" />
 
-        <ScrollViewer x:Name="AppPage_ScrollViewer"
-                      Grid.Row="1"
-                      Grid.Column="0"
-                      Grid.ColumnSpan="3"
-                      VerticalScrollBarVisibility="Auto">
-
-            <ContentControl x:Name="AppPage_ContentControl"
-                            Content="{Binding ElementName=AppMenuPopup, Path=SelectedAppPageUserControl}"
-                            Margin="20,0,20,60" />
-
-        </ScrollViewer>
-
-        <Grid Grid.Row="0"
-              Grid.Column="0"
-              Grid.RowSpan="2"
-              Grid.ColumnSpan="3"
-              Panel.ZIndex="999"
-              Visibility="{Binding ElementName=AppMenuButton, Path=IsMenuOpen, Converter={StaticResource BooleanToVisibility}}"
-              IsHitTestVisible="{Binding ElementName=AppMenuButton, Path=IsMenuOpen}">
-
-            <controls:MairaAppMenuPopup x:Name="AppMenuPopup"
-                                        PlacementTarget="{Binding ElementName=AppMenuButton}"
-                                        IsMenuOpen="{Binding ElementName=AppMenuButton, Path=IsMenuOpen, Mode=TwoWay}" />
+            </ScrollViewer>
 
         </Grid>
 

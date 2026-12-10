@@ -126,7 +126,7 @@ public partial class MainWindow : Window
 
 		_racingWheelPage.UpdateSteeringDeviceSection();
 
-		AppMenuPopup.Initialize();
+		NavigationSidebar.Initialize( AppPage_ScrollViewer );
 
 		var settings = MarvinsAIRARefactored.DataContext.DataContext.Instance.Settings;
 
@@ -224,7 +224,7 @@ public partial class MainWindow : Window
 
 			_appManagerPage.UpdateComboBoxOptions();
 
-			AppMenuPopup.RelocalizeAppMenuItems();
+			NavigationSidebar.RelocalizeAppMenuItems();
 
 			UpdateStatus();
 			UpdatePedalsDevice();
@@ -604,8 +604,6 @@ public partial class MainWindow : Window
 
 	private void Window_LocationChanged( object sender, EventArgs e )
 	{
-		AppMenuPopup.ReanchorIfOpen();
-
 		if ( _initialized )
 		{
 			if ( IsVisible && ( WindowState == WindowState.Normal ) )
@@ -624,8 +622,6 @@ public partial class MainWindow : Window
 
 	private void Window_SizeChanged( object sender, SizeChangedEventArgs e )
 	{
-		AppMenuPopup.ReanchorIfOpen();
-
 		if ( _initialized )
 		{
 			if ( IsVisible && ( WindowState == WindowState.Normal ) )
@@ -689,11 +685,6 @@ public partial class MainWindow : Window
 
 			Process.Start( processStartInfo );
 		}
-	}
-
-	private void PageName_TextBlock_PreviewMouseLeftButtonDown( object sender, MouseButtonEventArgs e )
-	{
-		AppMenuButton.IsMenuOpen = true;
 	}
 
 	// The status bar shows which car / track / configuration / weather the app is currently tuning for, so it is
@@ -807,11 +798,10 @@ public partial class MainWindow : Window
 			_gTensionerPage.ConnectToGt_MairaSwitch.IsOn = false;
 		}
 
-		AppMenuPopup.UpdateMenuItemVisibility();
+		NavigationSidebar.UpdateMenuItemVisibility();
 
 		// landing on the first revealed page (or back on the AdminBoxx page) is the confirmation that it worked
-		AppMenuButton.IsMenuOpen = false;
-		AppMenuPopup.SelectedAppPage = unlocked ? AppPage.TrophyBoxx : AppPage.AdminBoxx;
+		NavigationSidebar.SelectedAppPage = unlocked ? AppPage.TrophyBoxx : AppPage.AdminBoxx;
 
 		app.AudioManager.Play( "adminboxx_tone", settings.AdminBoxxVolume );
 
@@ -824,9 +814,7 @@ public partial class MainWindow : Window
 
 	public void NavigateToOverlaySection( OverlaysPage.OverlaySection section )
 	{
-		AppMenuButton.IsMenuOpen = false;
-
-		AppMenuPopup.SelectedAppPage = AppPage.Overlays;
+		NavigationSidebar.SelectedAppPage = AppPage.Overlays;
 
 		Dispatcher.BeginInvoke( DispatcherPriority.Loaded, () =>
 		{

@@ -16,7 +16,7 @@
 
     <StackPanel>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Connection]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Connection]}"
                                 HelpTopic="advanced/typhoon-wind/#connection">
 
             <StackPanel>
@@ -47,7 +47,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Settings]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Settings]}"
                                 HelpTopic="advanced/typhoon-wind/#settings">
 
             <Grid>
@@ -97,7 +97,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[FanPower]}"
+        <controls:MairaGroupBox Label="{Binding Localization[FanPower]}"
                                 HelpTopic="advanced/typhoon-wind/#fan-power">
 
             <StackPanel>
@@ -253,7 +253,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[FanStatus]}"
+        <controls:MairaGroupBox Label="{Binding Localization[FanStatus]}"
                                 HelpTopic="advanced/typhoon-wind/#fan-status">
 
             <Grid>

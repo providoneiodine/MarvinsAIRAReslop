@@ -150,7 +150,7 @@ public partial class GameBridge
 		// keep the vJoy driver warning and the sweep button's blink fresh while the game bridge page is
 		// showing - the fault is only discovered after the passthrough first tries to initialize the
 		// device, and the sweep can be cancelled by the toggles rather than by its own button
-		if ( MairaAppMenuPopup.CurrentAppPage == AppPage.GameBridge )
+		if ( MairaNavigationSidebar.CurrentAppPage == AppPage.GameBridge )
 		{
 			_gameBridgePage.UpdateVJoyStatus( app );
 			_gameBridgePage.UpdateSweepButton( app );

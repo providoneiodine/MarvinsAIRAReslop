@@ -16,7 +16,7 @@
 
     <StackPanel>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[SpeechToText]}"
+        <controls:MairaGroupBox Label="{Binding Localization[SpeechToText]}"
                                 HelpTopic="advanced/captions/#captions">
 
             <Grid>
@@ -45,7 +45,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Account]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Account]}"
                                 HelpTopic="advanced/captions/#account">
 
             <Grid>
@@ -97,7 +97,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[OverlayWindow]}"
+        <controls:MairaGroupBox Label="{Binding Localization[OverlayWindow]}"
                                 HelpTopic="advanced/captions/#overlay-window">
 
             <Border BorderBrush="{DynamicResource Brush.Border.Normal}"

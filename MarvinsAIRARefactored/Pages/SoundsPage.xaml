@@ -16,7 +16,7 @@
 
     <StackPanel>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[OutputDevice]}"
+        <controls:MairaGroupBox Label="{Binding Localization[OutputDevice]}"
                                 HelpTopic="advanced/sounds/#output-device">
 
             <Grid>
@@ -34,7 +34,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Master]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Master]}"
                                 HelpTopic="advanced/sounds/#master">
 
             <Grid>
@@ -75,7 +75,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Click]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Click]}"
                                 HelpTopic="advanced/sounds/#click">
 
             <Grid>
@@ -137,7 +137,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[ABSEngaged]}"
+        <controls:MairaGroupBox Label="{Binding Localization[ABSEngaged]}"
                                 HelpTopic="advanced/sounds/#abs-engaged">
 
             <Grid>
@@ -219,7 +219,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[WheelLock]}"
+        <controls:MairaGroupBox Label="{Binding Localization[WheelLock]}"
                                 HelpTopic="advanced/sounds/#wheel-lock">
 
             <Grid>
@@ -309,7 +309,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[BrakePressure]}"
+        <controls:MairaGroupBox Label="{Binding Localization[BrakePressure]}"
                                 HelpTopic="advanced/sounds/#brake-pressure">
 
             <Grid>
@@ -436,7 +436,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[WheelSpin]}"
+        <controls:MairaGroupBox Label="{Binding Localization[WheelSpin]}"
                                 HelpTopic="advanced/sounds/#wheel-spin">
 
             <Grid>
@@ -526,7 +526,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Understeer]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Understeer]}"
                                 HelpTopic="advanced/sounds/#understeer">
 
             <Grid>
@@ -603,7 +603,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Oversteer]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Oversteer]}"
                                 HelpTopic="advanced/sounds/#oversteer">
 
             <Grid>
@@ -680,7 +680,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[SeatOfPants]}"
+        <controls:MairaGroupBox Label="{Binding Localization[SeatOfPants]}"
                                 HelpTopic="advanced/sounds/#seat-of-pants">
 
             <Grid>
@@ -757,7 +757,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[BrakeThrottleWarning]}"
+        <controls:MairaGroupBox Label="{Binding Localization[BrakeThrottleWarning]}"
                                 HelpTopic="advanced/sounds/#brake-throttle-warning">
 
             <Grid>
@@ -832,7 +832,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[FfbClipping]}"
+        <controls:MairaGroupBox Label="{Binding Localization[FfbClipping]}"
                                 HelpTopic="advanced/sounds/#ffb-clipping">
 
             <Grid>
@@ -907,7 +907,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[RecordingStarted]}"
+        <controls:MairaGroupBox Label="{Binding Localization[RecordingStarted]}"
                                 HelpTopic="advanced/sounds/#recording-started">
 
             <Grid>
@@ -966,7 +966,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[RecordingStopped]}"
+        <controls:MairaGroupBox Label="{Binding Localization[RecordingStopped]}"
                                 HelpTopic="advanced/sounds/#recording-stopped">
 
             <Grid>

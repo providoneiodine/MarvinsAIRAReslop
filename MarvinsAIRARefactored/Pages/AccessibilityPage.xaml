@@ -16,7 +16,7 @@
 
     <StackPanel>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[SteeringOutput]}"
+        <controls:MairaGroupBox Label="{Binding Localization[SteeringOutput]}"
                                 HelpTopic="advanced/accessibility/#steering-output">
 
             <StackPanel>
@@ -79,7 +79,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Calibration]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Calibration]}"
                                 HelpTopic="advanced/accessibility/#calibration">
 
             <StackPanel>
@@ -145,7 +145,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[SteeringRemap]}"
+        <controls:MairaGroupBox Label="{Binding Localization[SteeringRemap]}"
                                 HelpTopic="advanced/accessibility/#steering-remap">
 
             <StackPanel>
@@ -386,7 +386,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[ForceFeedback]}"
+        <controls:MairaGroupBox Label="{Binding Localization[ForceFeedback]}"
                                 HelpTopic="advanced/accessibility/#force-feedback">
 
             <StackPanel>

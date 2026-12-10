@@ -20,7 +20,7 @@
         <!-- ENABLED + LANGUAGE + MASTER VOLUME                               -->
         <!-- ================================================================ -->
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Master]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Master]}"
                                 HelpTopic="advanced/commentary/">
 
             <Grid>
@@ -60,7 +60,7 @@
         <!-- ACCOUNT                                                          -->
         <!-- ================================================================ -->
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Account]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Account]}"
                                 HelpTopic="advanced/commentary/#account">
 
             <Grid>
@@ -141,7 +141,7 @@
         <!-- VOICE ROSTER — MAIRA (slot 5) shown first, then slots 0-4        -->
         <!-- ================================================================ -->
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[VoiceRoster]}"
+        <controls:MairaGroupBox Label="{Binding Localization[VoiceRoster]}"
                                 HelpTopic="advanced/commentary/#voices">
 
             <StackPanel>
@@ -722,7 +722,7 @@
         <!-- CREW CHIEF COMMENTARY                                           -->
         <!-- ================================================================ -->
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[CrewChiefCommentary]}"
+        <controls:MairaGroupBox Label="{Binding Localization[CrewChiefCommentary]}"
                                 HelpTopic="advanced/commentary/#crew-chief"
                                 Visibility="Collapsed">
 
@@ -740,7 +740,7 @@
         <!-- SPOTTER COMMENTARY                                               -->
         <!-- ================================================================ -->
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[SpotterCommentary]}"
+        <controls:MairaGroupBox Label="{Binding Localization[SpotterCommentary]}"
                                 HelpTopic="advanced/commentary/#spotter">
 
             <Grid>
@@ -810,7 +810,7 @@
         <!-- SPORTSCASTER 1 COMMENTARY                                        -->
         <!-- ================================================================ -->
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Sportscaster1Commentary]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Sportscaster1Commentary]}"
                                 HelpTopic="advanced/commentary/#sportscaster-1"
                                 Visibility="Collapsed">
 
@@ -828,7 +828,7 @@
         <!-- SPORTSCASTER 2 COMMENTARY                                        -->
         <!-- ================================================================ -->
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Sportscaster2Commentary]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Sportscaster2Commentary]}"
                                 HelpTopic="advanced/commentary/#sportscaster-2"
                                 Visibility="Collapsed">
 
@@ -846,7 +846,7 @@
         <!-- PIT REPORTER COMMENTARY                                          -->
         <!-- ================================================================ -->
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[PitReporterCommentary]}"
+        <controls:MairaGroupBox Label="{Binding Localization[PitReporterCommentary]}"
                                 HelpTopic="advanced/commentary/#pit-reporter"
                                 Visibility="Collapsed">
 
@@ -865,7 +865,7 @@
         <!-- ================================================================ -->
 
         <controls:MairaGroupBox x:Name="CommentaryPhrases_MairaGroupBox"
-                                Label="{Binding Localization.Upper[CommentaryPhrases]}"
+                                Label="{Binding Localization[CommentaryPhrases]}"
                                 HelpTopic="advanced/commentary/#phrases">
 
             <StackPanel>

@@ -16,7 +16,7 @@
 
     <StackPanel>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Connection]}">
+        <controls:MairaGroupBox Label="{Binding Localization[Connection]}">
 
             <Grid>
 
@@ -68,7 +68,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Display]}">
+        <controls:MairaGroupBox Label="{Binding Localization[Display]}">
 
             <Grid>
 

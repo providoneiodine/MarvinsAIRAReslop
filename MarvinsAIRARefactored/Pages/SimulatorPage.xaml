@@ -128,7 +128,7 @@
             </TabControl.Resources>
 
             <controls:MairaTabItem x:Name="HeaderData_TabItem"
-                                  Header="{Binding Localization.Upper[HeaderData]}"
+                                  Header="{Binding Localization[HeaderData]}"
                                   HelpTopic="advanced/simulator/#header-data">
 
                 <Grid Margin="0,40,0,0">
@@ -156,7 +156,7 @@
             </controls:MairaTabItem>
 
             <controls:MairaTabItem x:Name="SessionInfo_TabItem"
-                                  Header="{Binding Localization.Upper[SessionInformation]}"
+                                  Header="{Binding Localization[SessionInformation]}"
                                   HelpTopic="advanced/simulator/#session-information">
 
                 <Grid Margin="0,40,0,0">
@@ -184,7 +184,7 @@
             </controls:MairaTabItem>
 
             <controls:MairaTabItem x:Name="TelemetryData_TabItem"
-                                  Header="{Binding Localization.Upper[TelemetryData]}"
+                                  Header="{Binding Localization[TelemetryData]}"
                                   HelpTopic="advanced/simulator/#telemetry-data">
 
                 <Grid Margin="0,40,0,0">

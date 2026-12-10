@@ -21,6 +21,12 @@
     <Color x:Key="Color.Background.Menu">#e8e8e8</Color>
     <SolidColorBrush x:Key="Brush.Background.Menu" Color="{StaticResource Color.Background.Menu}" />
 
+    <!-- Navigation sidebar: a second neutral layer beside the page, and the selected page's row (MAIRA orange tint) -->
+    <Color x:Key="Color.Background.Sidebar">#e6e6e6</Color>
+    <SolidColorBrush x:Key="Brush.Background.Sidebar" Color="{StaticResource Color.Background.Sidebar}" />
+    <Color x:Key="Color.Nav.Selected">#33ff5b2e</Color>
+    <SolidColorBrush x:Key="Brush.Nav.Selected" Color="{StaticResource Color.Nav.Selected}" />
+
     <!-- Section header / muted label foreground -->
     <Color x:Key="Color.Foreground.Muted">#666666</Color>
     <SolidColorBrush x:Key="Brush.Foreground.Muted" Color="{StaticResource Color.Foreground.Muted}" />

@@ -16,7 +16,7 @@
 
     <StackPanel>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Language]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Language]}"
                                 Tag="HideIfAdminBoxx"
                                 HelpTopic="advanced/app-settings/#language">
 
@@ -40,7 +40,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[DefaultPage]}"
+        <controls:MairaGroupBox Label="{Binding Localization[DefaultPage]}"
                                 Tag="HideIfAdminBoxx"
                                 HelpTopic="advanced/app-settings/#default-page">
 
@@ -63,7 +63,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[AppWindow]}"
+        <controls:MairaGroupBox Label="{Binding Localization[AppWindow]}"
                                 HelpTopic="advanced/app-settings/#app-window">
 
             <Grid>
@@ -158,7 +158,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[CloudService]}"
+        <controls:MairaGroupBox Label="{Binding Localization[CloudService]}"
                                 Tag="HideIfAdminBoxx"
                                 HelpTopic="advanced/app-settings/#cloud-service">
 
@@ -223,7 +223,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[CPUAffinity]}"
+        <controls:MairaGroupBox Label="{Binding Localization[CPUAffinity]}"
                                 Tag="HideIfAdminBoxx"
                                 HelpTopic="advanced/app-settings/#cpu-affinity">
 
@@ -236,7 +236,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Miscellaneous]}"
+        <controls:MairaGroupBox Label="{Binding Localization[Miscellaneous]}"
                                 Tag="HideIfAdminBoxx"
                                 HelpTopic="advanced/app-settings/#miscellaneous">
 

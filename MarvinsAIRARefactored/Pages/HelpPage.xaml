@@ -16,7 +16,7 @@
 
     <StackPanel>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Documentation]}">
+        <controls:MairaGroupBox Label="{Binding Localization[Documentation]}">
 
                 <StackPanel>
 
@@ -61,7 +61,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Discord]}">
+        <controls:MairaGroupBox Label="{Binding Localization[Discord]}">
 
             <StackPanel>
 
@@ -106,7 +106,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Forums]}">
+        <controls:MairaGroupBox Label="{Binding Localization[Forums]}">
 
             <StackPanel>
 
