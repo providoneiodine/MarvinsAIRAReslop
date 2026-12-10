@@ -514,7 +514,7 @@ public class Accessibility
 		{
 			_updateCounter = UpdateInterval;
 
-			if ( MairaAppMenuPopup.CurrentAppPage == AppPage.Accessibility )
+			if ( MairaNavigationSidebar.CurrentAppPage == AppPage.Accessibility )
 			{
 				_accessibilityPage.UpdateLiveState( app );
 			}

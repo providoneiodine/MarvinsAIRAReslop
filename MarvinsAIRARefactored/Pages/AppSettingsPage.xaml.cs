@@ -23,11 +23,6 @@ public partial class AppSettingsPage : UserControl
 
 	private void OnLoaded( object? sender, RoutedEventArgs e )
 	{
-#if ADMINBOXX
-
-		Misc.ApplyToTaggedElements( Root, "HideIfAdminBoxx", element => element.Visibility = Visibility.Collapsed );
-
-#endif
 
 		InitializeCpuAffinityUI();
 		UpdateCpuAffinityUI();
@@ -114,18 +109,12 @@ public partial class AppSettingsPage : UserControl
 			{ MainWindow.AppPage.RacingWheel, localization[ "RacingWheel" ] },
 			{ MainWindow.AppPage.SteeringEffects, localization[ "SteeringEffects" ] },
 			{ MainWindow.AppPage.Pedals, localization[ "Pedals" ] },
-			{ MainWindow.AppPage.TyphoonWind, localization[ "TyphoonWind" ] },
 			{ MainWindow.AppPage.GTensioner, localization[ "GTensioner" ] },
 			{ MainWindow.AppPage.Sounds, localization[ "Sounds" ] },
-			{ MainWindow.AppPage.Commentary, localization[ "Commentary" ] },
-			{ MainWindow.AppPage.SpeechToText, localization[ "SpeechToText" ] },
-			{ MainWindow.AppPage.TradingPaints, localization[ "TradingPaints" ] },
 			{ MainWindow.AppPage.Accessibility, localization[ "Accessibility" ] },
 			{ MainWindow.AppPage.AppManager, localization[ "AppManager" ] },
 			{ MainWindow.AppPage.Simulator, localization[ "Simulator" ] },
 			{ MainWindow.AppPage.AppSettings, localization[ "AppSettings" ] },
-			{ MainWindow.AppPage.Contribute, localization[ "Contribute" ] },
-			{ MainWindow.AppPage.Donate, localization[ "Donate" ] }
 		};
 
 		DefaultPage_MairaComboBox.ItemsSource = defaultPageOptions.ToList();

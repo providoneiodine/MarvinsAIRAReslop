@@ -581,18 +581,6 @@
                            Margin="0,0,0,30"
                            Text="{Binding Localization[Wizard_Final_Line2]}" />
 
-                <TextBlock Style="{StaticResource MairaTextBlockStyle}"
-                           TextWrapping="Wrap"
-                           Margin="0,0,0,30">
-                    <Run Text="{Binding Localization[Wizard_Final_DocLinkPrefix], Mode=OneWay}" />
-                    <Run Text=" " />
-                    <Hyperlink Click="DocumentationLink_Click">
-                        <Run Text="{Binding Localization[Wizard_Final_DocLinkAnchor], Mode=OneWay}" />
-                    </Hyperlink>
-                    <Run Text=" " />
-                    <Run Text="{Binding Localization[Wizard_Final_DocLinkSuffix], Mode=OneWay}" />
-                </TextBlock>
-
                 <controls:MairaButton HorizontalAlignment="Center"
                                       x:Name="Close_MairaButton"
                                       Label="{Binding Localization[Wizard_Close]}"

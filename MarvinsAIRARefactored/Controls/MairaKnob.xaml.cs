@@ -61,6 +61,8 @@ public partial class MairaKnob : UserControl
 	}
 
 	private System.Drawing.Point _draggingCenter;
+	private Point _pressPoint;
+	private bool _isPressed;
 
 	private readonly DispatcherTimer _resetDispatcherTimer = new() { Interval = TimeSpan.FromMilliseconds( 20 ) };
 	private DateTime _resetStartTime;
@@ -85,80 +87,148 @@ public partial class MairaKnob : UserControl
 
 		_resetDispatcherTimer.Tick += ResetDispatcherTimer_Tick;
 
+		Loaded += MairaKnob_Loaded;
+
 		_instances.Add( this, null );
 	}
 
 	#region User Control Events
 
-	private void Middle_MairaButton_PreviewMouseLeftButtonDown( object sender, MouseButtonEventArgs e )
+	private void MairaKnob_Loaded( object sender, RoutedEventArgs e ) => UpdateMappedState();
+
+	private void Minus_Button_Click( object sender, RoutedEventArgs e ) => Step( -1f );
+	private void Plus_Button_Click( object sender, RoutedEventArgs e ) => Step( 1f );
+
+	private void Minus_Button_PreviewMouseRightButtonDown( object sender, MouseButtonEventArgs e ) => ShowButtonMappings( e, MinusButtonMappings );
+	private void Plus_Button_PreviewMouseRightButtonDown( object sender, MouseButtonEventArgs e ) => ShowButtonMappings( e, PlusButtonMappings );
+
+	private void Value_Border_PreviewMouseLeftButtonDown( object sender, MouseButtonEventArgs e )
 	{
-		if ( e.LeftButton == MouseButtonState.Pressed )
-		{
-			IsDragging = true;
-
-			Middle_MairaButton.IsPressed = true;
-
-			PInvoke.GetCursorPos( out _draggingCenter );
-
-			_ = PInvoke.ShowCursor( false );
-
-			Mouse.Capture( (MairaButton) sender );
-		}
-	}
-
-	private void Middle_MairaButton_PreviewMouseLeftButtonUp( object sender, MouseButtonEventArgs e )
-	{
-		if ( IsDragging && ( e.ChangedButton == MouseButton.Left ) )
-		{
-			EndDrag();
-		}
-	}
-
-	private void Middle_MairaButton_PreviewMouseMove( object sender, MouseEventArgs e )
-	{
-		if ( IsDragging )
-		{
-			PInvoke.GetCursorPos( out System.Drawing.Point current );
-
-			var delta = ( current.X - _draggingCenter.X ) + ( current.Y - _draggingCenter.Y );
-
-			if ( delta != 0 )
-			{
-				var amount = (float) delta;
-
-				if ( Reverse )
-				{
-					amount = -amount;
-				}
-
-				AdjustValue( amount, DragStepSize );
-
-				PInvoke.SetCursorPos( _draggingCenter.X, _draggingCenter.Y );
-			}
-		}
-	}
-
-	private void Middle_MairaButton_LostMouseCapture( object sender, MouseEventArgs e )
-	{
-		if ( IsDragging )
-		{
-			EndDrag();
-		}
-	}
-
-	private void Plus_MairaMappableButton_Click( object sender, RoutedEventArgs e ) => AdjustValue( Reverse ? -1f : 1f, EffectiveClickStepSize );
-	private void Minus_MairaMappableButton_Click( object sender, RoutedEventArgs e ) => AdjustValue( Reverse ? 1f : -1f, EffectiveClickStepSize );
-
-	private void Value_TextBlock_PreviewMouseLeftButtonDown( object sender, MouseButtonEventArgs e )
-	{
-		if ( Keyboard.Modifiers != ModifierKeys.None )
+		if ( _isEditingValue || ( Keyboard.Modifiers & ModifierKeys.Control ) != 0 )
 		{
 			return;
 		}
 
 		e.Handled = true;
 
-		BeginValueEdit();
+		Field_Border.Focus();
+
+		_isPressed = true;
+		_pressPoint = e.GetPosition( Value_Border );
+
+		Value_Border.CaptureMouse();
+	}
+
+	private void Value_Border_PreviewMouseMove( object sender, MouseEventArgs e )
+	{
+		if ( !_isPressed )
+		{
+			return;
+		}
+
+		if ( !IsDragging )
+		{
+			// a few pixels of slop so a plain click still opens the value for typing
+			var offset = e.GetPosition( Value_Border ) - _pressPoint;
+
+			if ( Math.Abs( offset.X ) + Math.Abs( offset.Y ) < 4 )
+			{
+				return;
+			}
+
+			IsDragging = true;
+
+			PInvoke.GetCursorPos( out _draggingCenter );
+
+			_ = PInvoke.ShowCursor( false );
+		}
+
+		PInvoke.GetCursorPos( out System.Drawing.Point current );
+
+		// right or up increases; the cursor is re-centred every move so the drag never runs out of screen
+		var delta = ( current.X - _draggingCenter.X ) - ( current.Y - _draggingCenter.Y );
+
+		if ( delta != 0 )
+		{
+			var amount = (float) delta;
+
+			if ( ( Keyboard.Modifiers & ModifierKeys.Shift ) != 0 )
+			{
+				amount *= 0.1f;
+			}
+
+			AdjustValue( Reverse ? -amount : amount, DragStepSize );
+
+			PInvoke.SetCursorPos( _draggingCenter.X, _draggingCenter.Y );
+		}
+	}
+
+	private void Value_Border_PreviewMouseLeftButtonUp( object sender, MouseButtonEventArgs e )
+	{
+		if ( !_isPressed )
+		{
+			return;
+		}
+
+		var wasDragging = IsDragging;
+
+		EndDrag();
+
+		if ( !wasDragging )
+		{
+			BeginValueEdit();
+		}
+	}
+
+	private void Value_Border_LostMouseCapture( object sender, MouseEventArgs e )
+	{
+		if ( _isPressed )
+		{
+			EndDrag();
+		}
+	}
+
+	private void Field_Border_PreviewKeyDown( object sender, KeyEventArgs e )
+	{
+		if ( _isEditingValue )
+		{
+			return;
+		}
+
+		var steps = e.Key switch
+		{
+			Key.Right or Key.Up => 1f,
+			Key.Left or Key.Down => -1f,
+			Key.PageUp => 10f,
+			Key.PageDown => -10f,
+			_ => 0f
+		};
+
+		if ( steps != 0f )
+		{
+			e.Handled = true;
+
+			Step( steps );
+		}
+		else if ( ( e.Key == Key.Enter ) || ( e.Key == Key.F2 ) )
+		{
+			e.Handled = true;
+
+			BeginValueEdit();
+		}
+	}
+
+	// the wheel only adjusts a field that has been clicked into, so scrolling the page never changes a setting
+	private void Field_Border_PreviewMouseWheel( object sender, MouseWheelEventArgs e )
+	{
+		if ( _isEditingValue || !Field_Border.IsKeyboardFocused )
+		{
+			return;
+		}
+
+		e.Handled = true;
+
+		Step( Math.Sign( e.Delta ) );
 	}
 
 	private void Label_TextBlock_PreviewMouseRightButtonDown( object sender, MouseButtonEventArgs e )
@@ -180,9 +250,9 @@ public partial class MairaKnob : UserControl
 		}
 	}
 
-	private void Value_TextBlock_PreviewMouseRightButtonDown( object sender, MouseButtonEventArgs e )
+	private void Value_Border_PreviewMouseRightButtonDown( object sender, MouseButtonEventArgs e )
 	{
-		if ( ( Keyboard.Modifiers != ModifierKeys.None ) || ( DefaultValue == null ) )
+		if ( ( Keyboard.Modifiers != ModifierKeys.None ) || ( DefaultValue == null ) || _isEditingValue )
 		{
 			return;
 		}
@@ -199,8 +269,8 @@ public partial class MairaKnob : UserControl
 		CursorCountdownOverlay.Start();
 	}
 
-	private void Value_TextBlock_PreviewMouseRightButtonUp( object sender, MouseButtonEventArgs e ) => CancelReset();
-	private void Value_TextBlock_MouseLeave( object sender, MouseEventArgs e ) => CancelReset();
+	private void Value_Border_PreviewMouseRightButtonUp( object sender, MouseButtonEventArgs e ) => CancelReset();
+	private void Value_Border_MouseLeave( object sender, MouseEventArgs e ) => CancelReset();
 
 	#endregion
 
@@ -435,13 +505,71 @@ public partial class MairaKnob : UserControl
 
 	private void EndDrag()
 	{
-		IsDragging = false;
+		_isPressed = false;
 
-		Middle_MairaButton.IsPressed = false;
+		if ( IsDragging )
+		{
+			IsDragging = false;
 
-		_ = PInvoke.ShowCursor( true );
+			_ = PInvoke.ShowCursor( true );
+		}
 
-		Mouse.Capture( null );
+		if ( Value_Border.IsMouseCaptured )
+		{
+			Value_Border.ReleaseMouseCapture();
+		}
+	}
+
+	private void Step( float steps ) => AdjustValue( Reverse ? -steps : steps, EffectiveClickStepSize );
+
+	private void ShowButtonMappings( MouseButtonEventArgs e, ButtonMappings? buttonMappings )
+	{
+		var app = App.Instance!;
+
+		e.Handled = true;
+
+		if ( buttonMappings != null )
+		{
+			app.Logger.WriteLine( "[MairaKnob] Showing update button mappings window" );
+
+			var updateButtonMappingsWindow = new UpdateButtonMappingsWindow( buttonMappings )
+			{
+				Owner = app.MainWindow
+			};
+
+			updateButtonMappingsWindow.ShowDialog();
+
+			UpdateMappedState();
+		}
+	}
+
+	// Re-evaluates the mapped (accent glyph) state of every knob's -/+ buttons, for when mappings change elsewhere.
+	public static void RefreshAllMappedStates()
+	{
+		foreach ( var instance in _instances )
+		{
+			instance.Key.UpdateMappedState();
+		}
+	}
+
+	private void UpdateMappedState()
+	{
+		SetMappedLook( Minus_Button, MinusButtonMappings );
+		SetMappedLook( Plus_Button, PlusButtonMappings );
+
+		static void SetMappedLook( System.Windows.Controls.Primitives.RepeatButton button, ButtonMappings? buttonMappings )
+		{
+			var isMapped = buttonMappings?.MappedButtons.Any( mappedButton => mappedButton.ClickButton.DeviceInstanceGuid != Guid.Empty ) ?? false;
+
+			if ( isMapped )
+			{
+				button.SetResourceReference( ForegroundProperty, "Brush.Accent" );
+			}
+			else
+			{
+				button.ClearValue( ForegroundProperty );
+			}
+		}
 	}
 
 	private void UpdateKnobVisual()

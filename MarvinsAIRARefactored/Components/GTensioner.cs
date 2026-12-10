@@ -608,7 +608,7 @@ public class GTensioner
 		heaveNormalized = ApplySmoothing( heaveNormalized, ref _heaveSmoothed, settings.GTensionerHeaveSmoothing );
 
 		// Update graphs if on the SBT page
-		if ( MairaAppMenuPopup.CurrentAppPage == MainWindow.AppPage.GTensioner )
+		if ( MairaNavigationSidebar.CurrentAppPage == MainWindow.AppPage.GTensioner )
 		{
 			_surgeGraph.Advance( surgeNormalized );
 			_swayGraph.Advance( swayNormalized );
@@ -686,7 +686,7 @@ public class GTensioner
 		}
 
 		// Update shoulder graphs if on the SBT page
-		if ( MairaAppMenuPopup.CurrentAppPage == MainWindow.AppPage.GTensioner )
+		if ( MairaNavigationSidebar.CurrentAppPage == MainWindow.AppPage.GTensioner )
 		{
 			// Remap tenths to [-1..1]: -1=minimum, 0=neutral, +1=maximum (piecewise linear)
 			var leftShoulderNormalized = leftTargetPositionTenths <= neutralTenths ? (float) ( leftTargetPositionTenths - neutralTenths ) / ( neutralTenths - minimumTenths ) : (float) ( leftTargetPositionTenths - neutralTenths ) / ( maximumTenths - neutralTenths );

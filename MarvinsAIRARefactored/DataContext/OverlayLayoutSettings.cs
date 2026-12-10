@@ -17,9 +17,6 @@ public class OverlayLayoutSettings
 	public Rectangle GripOMeterWindowPosition { get; set; } = Rectangle.Empty;
 	public float GripOMeterWindowScale { get; set; } = 1f;
 
-	public Rectangle SpeechToTextWindowPosition { get; set; } = Rectangle.Empty;
-	public float SpeechToTextWindowScale { get; set; } = 1f;
-
 	public Rectangle GraphWindowPosition { get; set; } = Rectangle.Empty;
 	public float GraphWindowScale { get; set; } = 1f;
 

@@ -29,13 +29,5 @@ public class MairaGroupBox : HeaderedContentControl
 		set => SetValue( SubLabelProperty, value );
 	}
 
-	public static readonly DependencyProperty HelpTopicProperty = DependencyProperty.Register( nameof( HelpTopic ), typeof( string ), typeof( MairaGroupBox ), new FrameworkPropertyMetadata( default( string ) ) );
-
-	public string? HelpTopic
-	{
-		get => (string?) GetValue( HelpTopicProperty );
-		set => SetValue( HelpTopicProperty, value );
-	}
-
 	#endregion
 }

@@ -16,9 +16,7 @@
 
     <StackPanel>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Language]}"
-                                Tag="HideIfAdminBoxx"
-                                HelpTopic="advanced/app-settings/#language">
+        <controls:MairaGroupBox Label="{Binding Localization[Language]}">
 
             <Grid>
 
@@ -40,9 +38,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[DefaultPage]}"
-                                Tag="HideIfAdminBoxx"
-                                HelpTopic="advanced/app-settings/#default-page">
+        <controls:MairaGroupBox Label="{Binding Localization[DefaultPage]}">
 
             <Grid>
 
@@ -63,8 +59,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[AppWindow]}"
-                                HelpTopic="advanced/app-settings/#app-window">
+        <controls:MairaGroupBox Label="{Binding Localization[AppWindow]}">
 
             <Grid>
 
@@ -92,8 +87,7 @@
                                       Grid.ColumnSpan="3"
                                       Margin="0"
                                       IsOn="{Binding Settings.AppShowSplashScreen, Mode=TwoWay}"
-                                      Label="{Binding Localization[ShowSplashScreen]}"
-                                      Tag="HideIfAdminBoxx" />
+                                      Label="{Binding Localization[ShowSplashScreen]}" />
 
                 <controls:MairaSwitch Grid.Row="1"
                                       Grid.Column="0"
@@ -158,9 +152,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[CloudService]}"
-                                Tag="HideIfAdminBoxx"
-                                HelpTopic="advanced/app-settings/#cloud-service">
+        <controls:MairaGroupBox Label="{Binding Localization[CloudService]}">
 
             <StackPanel>
 
@@ -223,9 +215,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[CPUAffinity]}"
-                                Tag="HideIfAdminBoxx"
-                                HelpTopic="advanced/app-settings/#cpu-affinity">
+        <controls:MairaGroupBox Label="{Binding Localization[CPUAffinity]}">
 
             <UniformGrid x:Name="CpuAffinityPanel"
                          Columns="4">
@@ -236,9 +226,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Miscellaneous]}"
-                                Tag="HideIfAdminBoxx"
-                                HelpTopic="advanced/app-settings/#miscellaneous">
+        <controls:MairaGroupBox Label="{Binding Localization[Miscellaneous]}">
 
             <Grid>
 

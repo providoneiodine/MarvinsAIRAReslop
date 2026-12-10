@@ -3,12 +3,6 @@
                     xmlns:converters="clr-namespace:MarvinsAIRARefactored.Converters"
                     xmlns:controls="clr-namespace:MarvinsAIRARefactored.Controls">
 
-    <ResourceDictionary.MergedDictionaries>
-        <ResourceDictionary Source="/MarvinsAIRARefactored;component/Themes/SharedHelpIcon.xaml" />
-    </ResourceDictionary.MergedDictionaries>
-
-    <converters:HelpIconVisibilityConverter x:Key="HelpIconVisibility" />
-
     <Style x:Key="MairaGroupBoxHeaderTextStyle"
            TargetType="{x:Type TextBlock}">
         
@@ -21,7 +15,7 @@
         <Setter Property="Typography.SlashedZero"
                 Value="True" />
         <Setter Property="FontSize"
-                Value="20" />
+                Value="24" />
         <Setter Property="Foreground"
                 Value="{DynamicResource Brush.Foreground.Primary}" />
 
@@ -36,7 +30,7 @@
                 <ControlTemplate TargetType="{x:Type controls:MairaGroupBox}">
 
                     <Grid x:Name="Grid"
-                          Margin="0,40,0,0"
+                          Margin="0,44,0,0"
                           Background="Transparent">
 
                         <Grid.RowDefinitions>
@@ -46,7 +40,7 @@
                         </Grid.RowDefinitions>
 
                         <Grid Grid.Row="0"
-                              Margin="0,0,0,20">
+                              Margin="0,0,0,16">
 
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
@@ -58,34 +52,16 @@
                                        Style="{StaticResource MairaGroupBoxHeaderTextStyle}">
                                 
                                 <Run Text="{TemplateBinding Label}"
-                                     Foreground="{DynamicResource Brush.GroupBox.Label}" />
+                                     Foreground="{DynamicResource Brush.Foreground.Primary}" />
                                 <Run Text="{TemplateBinding SubLabel}"
                                      Foreground="{DynamicResource Brush.GroupBox.SubLabel}" />
 
                             </TextBlock>
 
-                            <Button x:Name="HelpButton"
-                                    Grid.Column="1"
-                                    Style="{StaticResource HelpIconCommandMixin}"
-                                    CommandParameter="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=HelpTopic}">
-
-                                <Button.Visibility>
-
-                                    <MultiBinding Converter="{StaticResource HelpIconVisibility}">
-
-                                        <Binding RelativeSource="{RelativeSource TemplatedParent}"
-                                                 Path="HelpTopic" />
-                                        
-                                    </MultiBinding>
-
-                                </Button.Visibility>
-
-                            </Button>
-
                             <Border Grid.Column="2"
                                     BorderThickness="0,0,0,1"
-                                    BorderBrush="{DynamicResource Brush.GroupBox.Label}"
-                                    Margin="10,0,0,5" />
+                                    BorderBrush="{DynamicResource Brush.Border.Subtle}"
+                                    Margin="16,0,0,6" />
 
                         </Grid>
 

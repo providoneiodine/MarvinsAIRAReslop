@@ -12,18 +12,13 @@
 - **Steering effects** — wheel-position-based effects layered on top of the sim's FFB, with per-wheel calibration.
 - **Pedal haptics** — Simagic HPR and other haptic pedal support driven by live telemetry (ABS, wheel lock, wheel spin, etc.).
 - **G Tensioner** — seat-belt tensioner support, including SimHub-style DIY belt tensioner hardware.
-- **Typhoon Wind** — wind simulator hardware control.
 - **Game bridge** — feeds telemetry from other simulators into MAIRA's iRacing-native pipeline, so force feedback and effects work outside of iRacing. Currently supports Le Mans Ultimate, rFactor 2, Assetto Corsa, Assetto Corsa Competizione, Assetto Corsa EVO, Assetto Corsa Rally, and RaceRoom, with optional vJoy steering passthrough.
 - **Audio** — sound effects and warnings, low-frequency effects (LFE), and per-device audio output management (FMOD).
-- **AI commentary & speech** — text-to-speech race commentary (including ElevenLabs voices), speech-to-text for in-sim chat, and a chat queue.
-- **Hardware integrations** — Elgato Stream Deck, vJoy virtual joystick, AdminBoxx controller, and HID hot-plug monitoring.
-- **Trading Paints** — automatic livery downloading.
+- **Hardware integrations** — Elgato Stream Deck, vJoy virtual joystick, and HID hot-plug monitoring.
 - **Overlays** — gap monitor, delta monitor, Grip-O-Meter, and cursor countdown overlays with per-context layouts.
 - **App manager** — launches and manages your other sim-racing apps alongside the simulator.
 - **Controller profiles, button mappings, and per-car/track contexts** — settings automatically switch with the car and track you are driving.
 - **Localization** — the UI is fully localized into multiple languages.
-
-The project also has a second build target, **AdminBoxx** (selected via the `ADMINBOXX` preprocessor constant), which strips out most sim-racing features and runs as a simpler hardware-controller utility.
 
 ## Building from source
 
@@ -38,7 +33,6 @@ Build configurations:
 
 - **Debug** — extra logging; also writes `SessionInfo.yaml` and `TelemetryData.yaml` to the documents folder.
 - **Release** — standard release build.
-- **ADMINBOXX** — the AdminBoxx build target described above.
 
 The app version is computed at build time from the current UTC date — there is no manual version bumping. A post-build step copies asset folders (sounds, recordings, calibration files, etc.) into `My Documents\MarvinsAIRA Refactored\`.
 
@@ -67,12 +61,12 @@ Inside the main project:
 | `Classes/` | Helpers — math and signal processing, audio, recording, serialization, hardware utilities |
 | `Converters/` | WPF value converters |
 | `Themes/` | Dark and light themes plus per-control theme resources |
-| `FMOD/`, `TTS/`, `Fonts/`, `Artwork/` | Audio runtime, text-to-speech assets, fonts, and artwork |
+| `FMOD/`, `Fonts/`, `Artwork/` | Audio runtime, fonts, and artwork |
 
 ## Architecture overview
 
 - **`App` (`App.xaml.cs`) is the global singleton and service locator.** It owns and initializes every component and exposes them via `App.Instance`. Components reach their siblings the same way.
-- **`Components/` is the engine room.** `Simulator` connects to iRacing via [IRSDKSharper](https://github.com/mherbold/IRSDKSharper) (or to another sim via `GameBridge`); consumers like `RacingWheel`, `Pedals`, `LFE`, `TyphoonWind`, and `GTensioner` read that telemetry and drive hardware through `DirectInput`, serial ports, and vendor APIs. The `Telemetry` component republishes selected values through a memory-mapped file for external tools.
+- **`Components/` is the engine room.** `Simulator` connects to iRacing via [IRSDKSharper](https://github.com/mherbold/IRSDKSharper) (or to another sim via `GameBridge`); consumers like `RacingWheel`, `Pedals`, `LFE`, and `GTensioner` read that telemetry and drive hardware through `DirectInput`, serial ports, and vendor APIs. The `Telemetry` component republishes selected values through a memory-mapped file for external tools.
 - **`DataContext/` is the view-model layer.** A global `DataContext.Instance` exposes `Settings` (persisted app-wide settings), per-car/track `ContextSettings`, and the `Localization` string table. WPF pages and controls bind directly to it, and changes are queued for serialization automatically.
 - **The UI layer is `Windows/`, `Pages/`, and `Controls/`.** `MainWindow` is the shell hosting one page per feature area. All interactive controls are custom `Maira*` controls rather than raw WPF ones.
 
@@ -86,7 +80,6 @@ The pattern is MVVM-flavored, with a single shared view model, service-locator a
 | SharpDX.DirectInput | Racing wheel / joystick input and force feedback |
 | FMOD | Audio playback |
 | OpenMacroBoard.SDK + StreamDeckSharp | Elgato Stream Deck integration |
-| Microsoft.Web.WebView2 | Embedded browser (speech-to-text bridge) |
 | Microsoft.Windows.CsWin32 | Source-generated P/Invoke wrappers |
 | vJoy | Virtual joystick output |
 | SimagicHPR | Simagic HPR pedal haptics |

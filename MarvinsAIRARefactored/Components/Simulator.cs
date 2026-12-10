@@ -438,15 +438,7 @@ public partial class Simulator
 			app.RacingWheel.ResetForceFeedback = true;
 		}
 
-		app.AdminBoxx.SimulatorConnected();
-		app.TrophyBoxx.SimulatorConnected();
 		app.AppManager.SimulatorConnected();
-
-#if !ADMINBOXX
-
-		app.SpeechToText.SimulatorConnected();
-
-#endif
 
 		Array.Clear( RPMSpeedRatios );
 		Array.Clear( _rpmSpeedRatioAccumulator );
@@ -597,25 +589,16 @@ public partial class Simulator
 
 		DataContext.DataContext.Instance.Settings.UpdateSettings( false );
 
-		app.AdminBoxx.SimulatorDisconnected();
-		app.TrophyBoxx.SimulatorDisconnected();
 		app.AppManager.SimulatorDisconnected();
 
-#if !ADMINBOXX
-
 		app.SteeringEffects.SimulatorDisconnected();
-		app.SpeechToText.SimulatorDisconnected();
-		app.TradingPaints.SimulatorDisconnected();
 
 		app.TimingMarkers.Reset();
 
 		app.UpdateGripOMeterWindowVisibility();
-		app.UpdateSpeechToTextWindowVisibility();
 		app.UpdateGapMonitorWindowVisibility();
 		app.UpdateDeltaMonitorWindowVisibility();
 		app.UpdateGraphWindowVisibility();
-
-#endif
 
 		// an active game bridge is pumped from the playout timer worker, so suspending the timer here would stop
 		// the bridge from ever committing another frame and the connection could never come back (the sim just
@@ -660,7 +643,6 @@ public partial class Simulator
 
 			DriverIsAdmin = newDriverIsAdmin;
 
-			app.AdminBoxx.DriverIsAdminChanged();
 		}
 
 		NumForwardGears = sessionInfo.DriverInfo.DriverCarGearNumForward;
@@ -814,23 +796,12 @@ public partial class Simulator
 
 			UpdateTireProperties();
 
-#if !ADMINBOXX
-
 			app.SteeringEffects.LoadCalibration();
-
-#endif
 
 			_waitingForFirstSessionInfo = false;
 		}
 
-		if ( SessionID != sessionInfo.WeekendInfo.SessionID )
-		{
-			SessionID = sessionInfo.WeekendInfo.SessionID;
-
-			app.TradingPaints.Reset();
-		}
-
-		app.TradingPaints.Update();
+		SessionID = sessionInfo.WeekendInfo.SessionID;
 
 #if DEBUG
 
@@ -1228,19 +1199,10 @@ public partial class Simulator
 
 		app.RacingWheel.UseSteeringWheelTorqueData = IsOnTrack;
 
-		// update adminboxx
-
-		if ( IsReplayPlaying != _isReplayPlayingLastFrame )
-		{
-			app.AdminBoxx.ReplayPlayingChanged();
-		}
-
 		if ( SessionFlags != _sessionFlagsLastFrame )
 		{
 			app.Logger.WriteLine( $"[Simulator] SessionFlags changed: 0x{(uint) ( _sessionFlagsLastFrame ?? 0 ):X8} -> 0x{(uint) SessionFlags:X8} ({GetSessionFlagsBreakdown( SessionFlags )})" );
 
-			app.AdminBoxx.SessionFlagsChanged();
-			app.TrophyBoxx.SessionFlagsChanged();
 		}
 
 		if ( SessionNum != _sessionNumLastFrame )
@@ -1248,31 +1210,20 @@ public partial class Simulator
 			app.Logger.WriteLine( $"[Simulator] SessionNum changed: {_sessionNumLastFrame?.ToString() ?? "(none)"} -> {SessionNum} (SessionType: {GetCurrentSessionType() ?? "(unknown)"})" );
 		}
 
-		if ( SessionState != _sessionStateLastFrame )
-		{
-			app.Commentary.SessionStateChanged( SessionState );
-		}
-
 		if ( DisplayUnits != _displayUnitsLastFrame )
 		{
 			app.Dispatcher.InvokeAsync( () =>
 			{
 				DataContext.DataContext.Instance.Settings.UpdateSpeedUnitStrings();
-
-				_typhoonWindPage.UpdateSpeedUnitLabel();
 			} );
 		}
 
-		// update speech-to-text
+		// update radio
 
 		if ( RadioTransmitCarIdx != -1 )
 		{
 			LastRadioTransmitCarIdx = RadioTransmitCarIdx;
 		}
-
-		var isRadioTransmitting = RadioTransmitCarIdx != -1 && RadioTransmitCarIdx != PlayerCarIdx;
-
-		app.SpeechToText.UpdateRadioTransmitState( isRadioTransmitting, RadioTransmitCarIdx );
 
 		// update velocity
 

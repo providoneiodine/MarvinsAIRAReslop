@@ -16,8 +16,7 @@
 
     <StackPanel>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[ControllerProfiles]}"
-                                HelpTopic="advanced/controller-profiles/">
+        <controls:MairaGroupBox Label="{Binding Localization[ControllerProfiles]}">
 
             <Grid>
 
@@ -68,8 +67,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[ButtonMappings]}"
-                                HelpTopic="advanced/controller-profiles/#button-mappings">
+        <controls:MairaGroupBox Label="{Binding Localization[ButtonMappings]}">
 
             <StackPanel>
 

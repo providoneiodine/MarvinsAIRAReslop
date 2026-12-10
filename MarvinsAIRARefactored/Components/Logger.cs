@@ -21,17 +21,10 @@ public sealed class Logger
 
 		var now = DateTime.Now;
 
-#if !ADMINBOXX
 
 		var fileNamePrefix = "MAIRA";
 		var obsoleteLogFileName = "MarvinsAIRA.log";
 
-#else
-
-		var fileNamePrefix = "AdminBoxx";
-		var obsoleteLogFileName = "AdminBoxx.log";
-
-#endif
 
 		// Each run of MAIRA writes to its own log file inside the "Logs" subfolder.
 

@@ -13,7 +13,6 @@ public partial class OverlaysPage : UserControl
 		GapMonitor,
 		DeltaMonitor,
 		GripOMeter,
-		SpeechToText,
 		Graph
 	}
 
@@ -32,14 +31,12 @@ public partial class OverlaysPage : UserControl
 		settings.OverlaysGapMonitorWindowScale = 1f;
 		settings.OverlaysDeltaMonitorWindowScale = 1f;
 		settings.OverlaysGripOMeterWindowScale = 1f;
-		settings.OverlaysSpeechToTextWindowScale = 1f;
 		settings.OverlaysGraphWindowScale = 1f;
 
 		// reset all overlay window positions to 0,0 (persisted for windows that aren't currently open)
 		settings.OverlaysGapMonitorWindowPosition = System.Drawing.Rectangle.Empty;
 		settings.OverlaysDeltaMonitorWindowPosition = System.Drawing.Rectangle.Empty;
 		settings.OverlaysGripOMeterWindowPosition = System.Drawing.Rectangle.Empty;
-		settings.OverlaysSpeechToTextWindowPosition = System.Drawing.Rectangle.Empty;
 		settings.OverlaysGraphWindowPosition = System.Drawing.Rectangle.Empty;
 
 		// reset all overlay window background colors and opacities to their defaults
@@ -47,8 +44,6 @@ public partial class OverlaysPage : UserControl
 		settings.OverlaysGapMonitorWindowBackgroundOpacity = 1f;
 		settings.OverlaysDeltaMonitorWindowBackgroundColor = "#000000";
 		settings.OverlaysDeltaMonitorWindowBackgroundOpacity = 1f;
-		settings.OverlaysSpeechToTextWindowBackgroundColor = "#000000";
-		settings.OverlaysSpeechToTextWindowBackgroundOpacity = 0.9f;
 		settings.OverlaysGripOMeterWindowOpacity = 1f;
 		settings.OverlaysGraphWindowBackgroundColor = "#000000";
 		settings.OverlaysGraphWindowBackgroundOpacity = 1f;
@@ -57,7 +52,6 @@ public partial class OverlaysPage : UserControl
 		app.GapMonitorWindow?.ResetWindow();
 		app.DeltaMonitorWindow?.ResetWindow();
 		app.GripOMeterWindow?.ResetWindow();
-		app.SpeechToTextWindow?.ResetWindow();
 		app.GraphWindow?.ResetWindow();
 	}
 
@@ -70,7 +64,6 @@ public partial class OverlaysPage : UserControl
 		app.UpdateGapMonitorWindowVisibility();
 		app.UpdateDeltaMonitorWindowVisibility();
 		app.UpdateGripOMeterWindowVisibility();
-		app.UpdateSpeechToTextWindowVisibility();
 		app.UpdateGraphWindowVisibility();
 	}
 
@@ -81,7 +74,6 @@ public partial class OverlaysPage : UserControl
 			OverlaySection.GapMonitor => (FrameworkElement) GapMonitor_MairaGroupBox,
 			OverlaySection.DeltaMonitor => DeltaMonitor_MairaGroupBox,
 			OverlaySection.GripOMeter => GripOMeter_MairaGroupBox,
-			OverlaySection.SpeechToText => SpeechToText_MairaGroupBox,
 			OverlaySection.Graph => Graph_MairaGroupBox,
 			_ => null
 		};

@@ -323,8 +323,7 @@
 
     <StackPanel>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Device]}"
-                                HelpTopic="advanced/racing-wheel/#device">
+        <controls:MairaGroupBox Label="{Binding Localization[Device]}">
 
             <Grid>
 
@@ -399,8 +398,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[OverallStrength]}"
-                                HelpTopic="advanced/racing-wheel/#overall-strength">
+        <controls:MairaGroupBox Label="{Binding Localization[OverallStrength]}">
 
             <StackPanel>
 
@@ -541,8 +539,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[FFBGraph]}"
-                                HelpTopic="advanced/racing-wheel/#ffb-graph">
+        <controls:MairaGroupBox Label="{Binding Localization[FFBGraph]}">
 
             <StackPanel>
 
@@ -1214,8 +1211,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[FFBGraphSettings]}"
-                                HelpTopic="advanced/racing-wheel/#ffb-graph-settings">
+        <controls:MairaGroupBox Label="{Binding Localization[FFBGraphSettings]}">
 
             <StackPanel>
 
@@ -1351,8 +1347,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[WheelLFE]}"
-                                HelpTopic="advanced/racing-wheel/#wheel-lfe">
+        <controls:MairaGroupBox Label="{Binding Localization[WheelLFE]}">
 
             <Grid>
 
@@ -1374,10 +1369,8 @@
 
         </controls:MairaGroupBox>
 
-        <!-- No HelpTopic on purpose: the help icon hides itself when the topic is blank, so this section
-             does not create an obligation to write a docs page for it. -->
         <controls:MairaGroupBox x:Name="RevLights_MairaGroupBox"
-                                Label="{Binding Localization.Upper[RevLights]}"
+                                Label="{Binding Localization[RevLights]}"
                                 Visibility="Collapsed"
                                 d:Visibility="Visible">
 
@@ -1406,8 +1399,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[PrivateMessages]}"
-                                HelpTopic="advanced/racing-wheel/#private-messages">
+        <controls:MairaGroupBox Label="{Binding Localization[PrivateMessages]}">
 
             <Grid>
 
@@ -1439,8 +1431,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization.Upper[Switches]}"
-                                HelpTopic="advanced/racing-wheel/#switches">
+        <controls:MairaGroupBox Label="{Binding Localization[Switches]}">
 
             <Grid>
 

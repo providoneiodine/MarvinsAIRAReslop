@@ -195,14 +195,6 @@ public class ContextSettings
 
 	#endregion
 
-	#region TyphoonWind
-
-	public float TyphoonWindMasterWindPower { get; set; } = 1f;
-	public float TyphoonWindMinimumSpeed { get; set; } = 0f;
-	public float TyphoonWindCurving { get; set; } = 1f;
-
-	#endregion
-
 	#region G Tensioner
 
 	public bool GTensionerAutoTuneEnabled { get; set; } = true;

@@ -3104,4 +3104,13 @@
   <data name="TrophyBoxx" xml:space="preserve">
     <value>TrophyBoxx</value>
   </data>
+  <data name="NavGroupDriving" xml:space="preserve">
+    <value>Driving</value>
+  </data>
+  <data name="NavGroupSimAndApps" xml:space="preserve">
+    <value>Sim and apps</value>
+  </data>
+  <data name="NavGroupProfilesAndSettings" xml:space="preserve">
+    <value>Profiles and settings</value>
+  </data>
 </root>

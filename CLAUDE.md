@@ -4,8 +4,6 @@
 
 **MAIRA** (v2.1, "Marvin's Awesome iRacing App" — the repo keeps its historical `MarvinsAIRARefactored` name) is a Windows desktop application written in **C# 13 / .NET 9** using **WPF** (Windows Presentation Foundation). It is a sim-racing companion tool for **iRacing** that provides advanced force-feedback processing, steering effects, pedal haptics, hardware integrations, and various overlays. A **game bridge** feeds telemetry from other simulators (Le Mans Ultimate, rFactor 2, the Assetto Corsa family, RaceRoom) into the same iRacing-native pipeline.
 
-The project has a second build target called **AdminBoxx**, controlled via the `ADMINBOXX` preprocessor constant. When `ADMINBOXX` is defined, many features are disabled and the app runs as a simpler hardware-controller utility.
-
 ---
 
 ## Project Rules
@@ -37,7 +35,7 @@ The project has a second build target called **AdminBoxx**, controlled via the `
 - Regex patterns use `[GeneratedRegex]` source generators.
 - `MethodImpl(AggressiveInlining)` is applied to hot-path math helpers in `MathZ` and other performance-critical components.
 - **Localize** all UI strings — never hardcode labels or units; use `Localization["Key"]`.
-- **Sentence case for UI text** — settings labels, buttons, group-box/tab headers, combo-box options, and status/toast text use **sentence case** (capitalize only the first word + proper nouns), not Title Case. Keep capitalized: brand/product names (iRacing, GitHub, Discord, Simagic, Windows, Trading Paints, Stream Deck, AdminBoxx, MAIRA, Typhoon Wind, G Tensioner, Xtreme Scoring Race Control, Grip-O-Meter) and acronyms/units/symbols (FFB, ABS, CPU, LFE, UI, API, Hz, Nm, RPM, Ay, Vy, P1000…). This applies to the English base `Resources.resx`; translations follow each language's own casing rules (e.g. German keeps nouns capitalized) and are produced by the machine-translation pipeline.
+- **Sentence case for UI text** — settings labels, buttons, group-box/tab headers, combo-box options, and status/toast text use **sentence case** (capitalize only the first word + proper nouns), not Title Case. Keep capitalized: brand/product names (iRacing, GitHub, Discord, Simagic, Windows, Stream Deck, MAIRA, G Tensioner, Xtreme Scoring Race Control, Grip-O-Meter) and acronyms/units/symbols (FFB, ABS, CPU, LFE, UI, API, Hz, Nm, RPM, Ay, Vy, P1000…). This applies to the English base `Resources.resx`; translations follow each language's own casing rules (e.g. German keeps nouns capitalized) and are produced by the machine-translation pipeline.
 - **Custom controls only** — never use raw WPF `TextBox`, `ComboBox`, `Button`, `CheckBox`, `Slider`, `GroupBox`, or `TabItem` when a `Maira*` equivalent exists.
 - **Settings ordering** — properties in `Settings.cs` and `ContextSettings.cs` must match UI top-to-bottom / left-to-right order.
 - **`MairaKnob` step sizes are two separate things** — `ClickStepSize` is the +/- button increment (only a fallback for mappable knobs; their click step comes from the `MappableActionCatalog` `DefaultStepSize` / `Settings.KnobStepSizes`), and `DragStepSize` is the drag increment (always read from XAML). Set each deliberately — never just mirror one into the other. `DragStepSize` is much finer because it is applied per pixel of drag (drag value change = `pixelsMoved × DragStepSize`), so it is typically ~100× smaller than the click step; e.g. `RacingWheelAutoTarget` uses `ClickStepSize="0.5"` / `DragStepSize="0.001"`.
@@ -63,7 +61,6 @@ The app version is computed at build time from the current UTC date via MSBuild 
 ### Build Configurations
 - **Debug** — includes extra logging, writes `SessionInfo.yaml` and `TelemetryData.yaml` to the documents folder, and logs min/max FrameRate/GpuUsage every second.
 - **Release** — standard release build.
-- **ADMINBOXX** — strips out most features (steering effects, pedals, speech-to-text, cloud updates, etc.) and rebrands the app as "AdminBoxx".
 
 ### How to Build
 
@@ -94,10 +91,8 @@ The post-build step copies several asset folders (sounds, recordings, calibratio
 | `CsvHelper` (33.1.0) | CSV reading/writing (calibration data, recordings) |
 | `Newtonsoft.Json` (13.0.4) | JSON serialization (cloud service responses) |
 | `OpenMacroBoard.SDK` + `StreamDeckSharp` (6.1.0) | Elgato Stream Deck integration |
-| `Microsoft.Web.WebView2` (1.0.4078.44) | Embedded Chromium browser (Speech-to-Text bridge) |
 | `Microsoft.Windows.CsWin32` (0.3.287) | Source-generated P/Invoke wrappers (referenced by the `MarvinsAIRARefactored.Win32` companion project) |
-| `SharpZipLib` (1.4.2) | BZip2 decompression (TradingPaints livery downloads) |
-| `System.IO.Ports` (10.0.10) | USB serial communication (AdminBoxx, TyphoonWind, SBT) |
+| `System.IO.Ports` (10.0.10) | USB serial communication (G Tensioner, SBT) |
 | `System.Management` (10.0.10) | WMI queries (device enumeration) |
 | `System.Net.Http` (4.3.4) | Legacy HTTP API compatibility support |
 | `System.Text.RegularExpressions` (4.3.1) | Regex API compatibility support |
@@ -158,9 +153,8 @@ All paths are relative to the nested project folder `MarvinsAIRARefactored/` (se
 | iRacing data | `Telemetry.cs`, `Simulator.cs` |
 | Game bridge | `GameBridge.cs` (adapters for other sims live in `GameBridges/` — LMU, rFactor 2, AC / ACC / AC EVO / AC Rally, RaceRoom) |
 | Audio | `AudioManager.cs`, `Sounds.cs`, `LFE.cs` |
-| Speech / commentary | `SpeechToText.cs`, `TextToSpeech.cs`, `Commentary.cs`, `ChatQueue.cs` |
-| Hardware integrations | `TyphoonWind.cs`, `AdminBoxx.cs`, `TrophyBoxx.cs`, `StreamDeck.cs`, `VirtualJoystick.cs`, `HidHotPlugMonitor.cs`, `LogitechWheel.cs` |
-| Cloud / external | `CloudService.cs`, `TradingPaints.cs` |
+| Hardware integrations | `StreamDeck.cs`, `VirtualJoystick.cs`, `HidHotPlugMonitor.cs`, `LogitechWheel.cs` |
+| Cloud / external | `CloudService.cs` |
 | App / utility | `AppManager.cs`, `Logger.cs`, `Graph.cs`, `RecordingManager.cs`, `TimingMarkers.cs`, `SettingsFile.cs`, `PlayoutTimer.cs`, `TopLevelWindow.cs` |
 
 ### `DataContext/` — settings, binding, localization
@@ -182,28 +176,21 @@ All paths are relative to the nested project folder `MarvinsAIRARefactored/` (se
 | `GTensionerPage` | `GTensioner.cs` |
 | `GameBridgePage` | `GameBridge.cs`, `GameBridges/` |
 | `ControllerProfilesPage` | `ControllerProfile.cs` (Classes) |
-| `TyphoonWindPage` | `TyphoonWind.cs` |
 | `SoundsPage` | `Sounds.cs`, `AudioManager.cs` |
-| `SpeechToTextPage` | `SpeechToText.cs` |
-| `CommentaryPage` | `Commentary.cs`, `TextToSpeech.cs`, `ElevenLabs.cs` |
-| `TradingPaintsPage` | `TradingPaints.cs` |
 | `AppManagerPage` | `AppManager.cs` |
 | `GraphPage` | `Graph.cs`, `GraphBase.cs` |
 | `SimulatorPage` | `Simulator.cs`, `Telemetry.cs` |
 | `OverlaysPage` | overlay windows in `Windows/` |
-| `AdminBoxxPage` | `AdminBoxx.cs` |
-| `TrophyBoxxPage` | `TrophyBoxx.cs` (AdminBoxx build only, unlock-gated) |
 | `AppSettingsPage` | `Settings.cs`, `SettingsFile.cs` |
-| `ContributePage`, `DonatePage`, `HelpPage` | `CloudService.cs`, `HelpService.cs` |
 
 ### `Windows/` — top-level windows & overlays
-`MainWindow` is the shell; `StartupWindow` shows during launch. Overlays: `GapMonitorWindow`, `DeltaMonitorWindow`, `GripOMeterWindow`, `CursorCountdownOverlay`, plus `OverlaySettingsWindow` for configuring them. Dialogs/wizards: `WizardWindow`, `ErrorWindow`, `HelpWindow`, `PickProcessWindow`, `SpeechToTextWindow`, `NewVersionAvailableWindow`, `RunInstallerWindow`, `UpdateButtonMappingsWindow`, `UpdateContextSwitchesWindow`, `NewControllerProfileWindow`, `RenameControllerProfileWindow`, `DeleteControllerProfileWindow`.
+`MainWindow` is the shell; `StartupWindow` shows during launch. Overlays: `GapMonitorWindow`, `DeltaMonitorWindow`, `GripOMeterWindow`, `CursorCountdownOverlay`, plus `OverlaySettingsWindow` for configuring them. Dialogs/wizards: `WizardWindow`, `ErrorWindow`, `PickProcessWindow`, `NewVersionAvailableWindow`, `RunInstallerWindow`, `UpdateButtonMappingsWindow`, `UpdateContextSwitchesWindow`, `NewControllerProfileWindow`, `RenameControllerProfileWindow`, `DeleteControllerProfileWindow`.
 
 ### `Controls/` — custom `Maira*` controls (use these, never raw WPF equivalents)
-`MairaButton`, `MairaComboBox`, `MairaTextBox`, `MairaSwitch`, `MairaMappableSwitch`, `MairaKnob`, `MairaDualSlider`, `MairaTriangleBalance`, `MairaProgressBar`, `MairaExpander`, `MairaGroupBox`, `MairaTabItem`, `MairaStatusBar`, `MairaButtonMapping`, `MairaMappableButton`, `MairaAppMenuButton`, `MairaAppMenuPopup`.
+`MairaButton`, `MairaComboBox`, `MairaTextBox`, `MairaSwitch`, `MairaMappableSwitch`, `MairaKnob`, `MairaTriangleBalance`, `MairaProgressBar`, `MairaExpander`, `MairaGroupBox`, `MairaTabItem`, `MairaStatusBar`, `MairaButtonMapping`, `MairaMappableButton`, `MairaNavigationSidebar`.
 
 ### `Classes/` — helpers & data types
-Math/signal: `MathZ.cs`, `RlsWheelVelocityPredictor.cs`. Audio: `CachedSound.cs`, `CachedSoundPlayer.cs`. Recording: `Recording.cs`, `RecordingData.cs`. Serialization: `Serializer.cs`, `SerializableDictionary.cs`. Commentary/voice: `CommentaryTemplates.cs`, `UserCommentaryPhrases.cs`, `VoiceSlotSettings.cs`, `ElevenLabs.cs`, `ElevenLabsKeyStore.cs`. Graph: `GraphBase.cs`. Input/mapping: `ButtonMappings.cs`, `MappableActionCatalog.cs`, `ControllerProfile.cs`. Windows/overlays: `WindowScaler.cs`, `OverlayWindowMover.cs`, `OverlayWindowScaler.cs`. App manager: `AppManagerEntry.cs`, `AppManagerStartEntryViewModel.cs`. Logitech wheel (rev lights / TrueForce): `HidDeviceHelper.cs`, `LogitechRevLightChannel.cs`, `LogitechTrueforceChannel.cs`, `LogitechTrueforceInitData.cs`. Hardware/util: `UsbSerialPortHelper.cs`, `CpuAffinityHelper.cs`, `HelpService.cs`, `TextBoxBehaviors.cs`, `TradingPaintsXML.cs`, `Color.cs`, `Misc.cs`.
+Math/signal: `MathZ.cs`, `RlsWheelVelocityPredictor.cs`. Audio: `CachedSound.cs`, `CachedSoundPlayer.cs`. Recording: `Recording.cs`, `RecordingData.cs`. Serialization: `Serializer.cs`, `SerializableDictionary.cs`. Graph: `GraphBase.cs`. Input/mapping: `ButtonMappings.cs`, `MappableActionCatalog.cs`, `ControllerProfile.cs`. Windows/overlays: `WindowScaler.cs`, `OverlayWindowMover.cs`, `OverlayWindowScaler.cs`. App manager: `AppManagerEntry.cs`, `AppManagerStartEntryViewModel.cs`. Logitech wheel (rev lights / TrueForce): `HidDeviceHelper.cs`, `LogitechRevLightChannel.cs`, `LogitechTrueforceChannel.cs`, `LogitechTrueforceInitData.cs`. Hardware/util: `UsbSerialPortHelper.cs`, `CpuAffinityHelper.cs`, `TextBoxBehaviors.cs`, `Color.cs`, `Misc.cs`.
 
 ### `Themes/`
 `DarkTheme.xaml`, `LightTheme.xaml`, `Generic.xaml`, plus per-control theme resources.

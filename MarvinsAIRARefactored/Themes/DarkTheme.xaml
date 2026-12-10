@@ -19,6 +19,16 @@
     <Color x:Key="Color.Background.Menu">#222222</Color>
     <SolidColorBrush x:Key="Brush.Background.Menu" Color="{StaticResource Color.Background.Menu}" />
 
+    <!-- Navigation sidebar: a second neutral layer beside the page, and the selected page's row (MAIRA orange tint) -->
+    <Color x:Key="Color.Background.Sidebar">#292929</Color>
+    <SolidColorBrush x:Key="Brush.Background.Sidebar" Color="{StaticResource Color.Background.Sidebar}" />
+
+    <!-- recessed input fields (knobs) -->
+    <Color x:Key="Color.Field.Background">#262626</Color>
+    <SolidColorBrush x:Key="Brush.Field.Background" Color="{StaticResource Color.Field.Background}" />
+    <Color x:Key="Color.Nav.Selected">#3dff5b2e</Color>
+    <SolidColorBrush x:Key="Brush.Nav.Selected" Color="{StaticResource Color.Nav.Selected}" />
+
     <!-- Section header / muted label foreground -->
     <Color x:Key="Color.Foreground.Muted">#979797</Color>
     <SolidColorBrush x:Key="Brush.Foreground.Muted" Color="{StaticResource Color.Foreground.Muted}" />
@@ -162,6 +172,5 @@
 
     <!-- Original logos with white text for dark theme -->
     <BitmapImage x:Key="Image.SimagicLogo" UriSource="/MarvinsAIRARefactored;component/Artwork/Misc/simagic-logo.png" />
-    <BitmapImage x:Key="Image.TradingPaintsLogo" UriSource="/MarvinsAIRARefactored;component/Artwork/Misc/trading-paints.png" />
 
 </ResourceDictionary>

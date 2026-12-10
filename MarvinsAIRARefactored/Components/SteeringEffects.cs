@@ -1318,7 +1318,7 @@ public class SteeringEffects
 		{
 			_updateCounter = UpdateInterval;
 
-			if ( MairaAppMenuPopup.CurrentAppPage == MainWindow.AppPage.SteeringEffects )
+			if ( MairaNavigationSidebar.CurrentAppPage == MainWindow.AppPage.SteeringEffects )
 			{
 				var localization = DataContext.DataContext.Instance.Localization;
 
