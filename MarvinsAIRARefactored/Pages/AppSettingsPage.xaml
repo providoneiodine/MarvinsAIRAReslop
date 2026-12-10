@@ -17,7 +17,6 @@
     <StackPanel>
 
         <controls:MairaGroupBox Label="{Binding Localization[Language]}"
-                                Tag="HideIfAdminBoxx"
                                 HelpTopic="advanced/app-settings/#language">
 
             <Grid>
@@ -41,7 +40,6 @@
         </controls:MairaGroupBox>
 
         <controls:MairaGroupBox Label="{Binding Localization[DefaultPage]}"
-                                Tag="HideIfAdminBoxx"
                                 HelpTopic="advanced/app-settings/#default-page">
 
             <Grid>
@@ -92,8 +90,7 @@
                                       Grid.ColumnSpan="3"
                                       Margin="0"
                                       IsOn="{Binding Settings.AppShowSplashScreen, Mode=TwoWay}"
-                                      Label="{Binding Localization[ShowSplashScreen]}"
-                                      Tag="HideIfAdminBoxx" />
+                                      Label="{Binding Localization[ShowSplashScreen]}" />
 
                 <controls:MairaSwitch Grid.Row="1"
                                       Grid.Column="0"
@@ -159,7 +156,6 @@
         </controls:MairaGroupBox>
 
         <controls:MairaGroupBox Label="{Binding Localization[CloudService]}"
-                                Tag="HideIfAdminBoxx"
                                 HelpTopic="advanced/app-settings/#cloud-service">
 
             <StackPanel>
@@ -224,7 +220,6 @@
         </controls:MairaGroupBox>
 
         <controls:MairaGroupBox Label="{Binding Localization[CPUAffinity]}"
-                                Tag="HideIfAdminBoxx"
                                 HelpTopic="advanced/app-settings/#cpu-affinity">
 
             <UniformGrid x:Name="CpuAffinityPanel"
@@ -237,7 +232,6 @@
         </controls:MairaGroupBox>
 
         <controls:MairaGroupBox Label="{Binding Localization[Miscellaneous]}"
-                                Tag="HideIfAdminBoxx"
                                 HelpTopic="advanced/app-settings/#miscellaneous">
 
             <Grid>

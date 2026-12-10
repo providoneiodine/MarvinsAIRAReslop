@@ -85,9 +85,6 @@ public class RacingWheel
 	// the playout clock nominally spans one 60 Hz frame (~16.7 ms); past this much extra we count an underrun
 	private const float PlayoutUnderrunToleranceMS = 4f;
 
-	// Commentary voice slot used for MAIRA system announcements (matches VoiceSlotSettings.CreateDefaults order).
-	private const int CommentarySlotMaira = 5;
-
 	private Guid? _currentRacingWheelGuid = null;
 
 	private bool _isSuspended = true;
@@ -395,30 +392,6 @@ public class RacingWheel
 	}
 
 	/// <summary>
-	/// Speaks a MAIRA system announcement for the given commentary event key through the MAIRA voice slot.
-	/// Enqueue() already no-ops unless commentary is enabled and the MAIRA voice slot is enabled with a voice
-	/// selected, so this respects "as long as the voice is enabled" without any extra gating here.
-	/// </summary>
-	private static void SpeakMairaAnnouncement( string eventKey )
-	{
-		var app = App.Instance!;
-
-		// No stacking: the MAIRA voice slot is used only for these protection announcements, so if one is already
-		// being spoken or is still queued, skip this one rather than piling another phrase on top of it.
-		if ( app.TextToSpeech.IsSlotBusy( CommentarySlotMaira ) )
-		{
-			return;
-		}
-
-		var phrase = app.Commentary.Templates.GetRandomPhrase( eventKey );
-
-		if ( phrase != null )
-		{
-			app.TextToSpeech.Enqueue( CommentarySlotMaira, phrase, priority: 1 );
-		}
-	}
-
-	/// <summary>
 	/// The 60 Hz FFB producer — called from Simulator.OnTelemetryData (telemetry thread) each time a telemetry
 	/// frame with its six 360 Hz torque samples arrives. Runs the whole FFB graph six times at the fixed 360 Hz
 	/// tick on the raw samples (no input interpolation), applies fade per sample, and publishes the processed
@@ -622,8 +595,6 @@ public class RacingWheel
 					SendChatMessage( null, "CrashProtectionActivated" );
 				}
 
-				SpeakMairaAnnouncement( "MairaCrashProtectionActive" );
-
 				app.Logger.WriteLine( "[RacingWheel] Crash protection activated" );
 			}
 			else if ( !engine.CrashProtectionActive && _lastCrashProtectionActive )
@@ -639,8 +610,6 @@ public class RacingWheel
 				{
 					SendChatMessage( null, "CurbProtectionActivated" );
 				}
-
-				SpeakMairaAnnouncement( "MairaCurbProtectionActive" );
 
 				app.Logger.WriteLine( "[RacingWheel] Curb protection activated" );
 			}

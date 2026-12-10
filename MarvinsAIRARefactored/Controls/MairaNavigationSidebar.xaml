@@ -161,7 +161,7 @@
 
             <DataTemplate.Triggers>
 
-                <!-- a group with no header (the AdminBoxx build) is just a plain list -->
+                <!-- a group with no header is just a plain list -->
                 <DataTrigger Binding="{Binding Header}"
                              Value="">
                     <Setter TargetName="GroupHeader"
@@ -187,15 +187,6 @@
             BorderThickness="0,0,1,0">
 
         <DockPanel LastChildFill="True">
-
-            <Image x:Name="LogoImage"
-                   DockPanel.Dock="Top"
-                   Height="64"
-                   Margin="20,20,20,0"
-                   HorizontalAlignment="Left"
-                   Visibility="Collapsed"
-                   RenderOptions.BitmapScalingMode="HighQuality"
-                   Stretch="Uniform" />
 
             <!-- help and support live at the bottom, out of the way of the pages used while driving -->
             <Border DockPanel.Dock="Bottom"

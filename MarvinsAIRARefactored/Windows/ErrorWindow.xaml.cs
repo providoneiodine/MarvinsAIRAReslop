@@ -15,11 +15,6 @@ public partial class ErrorWindow : Window
 
 		Classes.WindowScaler.ApplyAppUIScale( this );
 
-#if ADMINBOXX
-
-		Title = MarvinsAIRARefactored.DataContext.DataContext.Instance.Localization[ "AdminBoxx" ];
-
-#endif
 
 		Message_TextBlock.Text = message;
 

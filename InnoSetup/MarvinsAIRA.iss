@@ -64,7 +64,6 @@ Name: "{userdocs}\MAIRA"
 Name: "{userdocs}\MAIRA\Sounds"
 Name: "{userdocs}\MAIRA\Recordings"
 Name: "{userdocs}\MAIRA\Calibration"
-Name: "{userdocs}\MAIRA\TTS"
 Name: "{userdocs}\MAIRA\SimHub"
 
 [Files]
@@ -79,10 +78,8 @@ Source: "C:\Users\marvi\OneDrive\Documents\GitHub\MarvinsAIRARefactored\InnoSetu
 Source: "C:\Users\marvi\OneDrive\Documents\GitHub\MarvinsAIRARefactored\InnoSetup\SBT\*"; DestDir: "{userdocs}\MAIRA\SBT"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "C:\Users\marvi\OneDrive\Documents\GitHub\MarvinsAIRARefactored\InnoSetup\SimHub\*"; DestDir: "{userdocs}\MAIRA\SimHub"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "C:\Users\marvi\OneDrive\Documents\GitHub\MarvinsAIRARefactored\InnoSetup\Sounds\*.wav"; DestDir: "{userdocs}\MAIRA\Sounds"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "C:\Users\marvi\OneDrive\Documents\GitHub\MarvinsAIRARefactored\InnoSetup\TTS\*"; DestDir: "{userdocs}\MAIRA\TTS"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 Source: "C:\Users\marvi\OneDrive\Documents\GitHub\MarvinsAIRARefactored\InnoSetup\SimHub\MairaSimHubPlugin.dll"; DestDir: "{code:SimHubRoot}"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "C:\Users\marvi\OneDrive\Documents\GitHub\MarvinsAIRARefactored\InnoSetup\SimHub\MairaTyphoonWindSimHubPlugin.dll"; DestDir: "{code:SimHubRoot}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "C:\Users\marvi\OneDrive\Documents\GitHub\MarvinsAIRARefactored\InnoSetup\SimHub\MairaSbtSimHubPlugin.dll"; DestDir: "{code:SimHubRoot}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files

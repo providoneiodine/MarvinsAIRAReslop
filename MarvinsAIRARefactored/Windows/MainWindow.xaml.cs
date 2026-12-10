@@ -33,24 +33,27 @@ public partial class MainWindow : Window
 		SteeringEffects,
 		Pedals,
 		ControllerProfiles,
-		TyphoonWind,
+		TyphoonWind, // retired
 		GTensioner,
-		AdminBoxx,
-		TrophyBoxx,
+		AdminBoxx, // retired
+		TrophyBoxx, // retired
 		Overlays,
 		Sounds,
-		SpeechToText,
-		Commentary,
-		TradingPaints,
+		SpeechToText, // retired
+		Commentary, // retired
+		TradingPaints, // retired
 		Accessibility,
-		Graph, // retired (the graph is an overlay now) - kept so settings files that saved it as the default page still load
+		Graph, // retired (the graph is an overlay now)
 		Simulator,
 		GameBridge,
 		AppManager,
 		AppSettings,
-		Contribute,
-		Donate
+		Contribute, // retired
+		Donate // retired
 	};
+
+	// Pages that no longer exist stay in AppPage so settings files that saved one as the default page still load.
+	public static bool IsRetiredAppPage( AppPage appPage ) => appPage is AppPage.TyphoonWind or AppPage.AdminBoxx or AppPage.TrophyBoxx or AppPage.SpeechToText or AppPage.Commentary or AppPage.TradingPaints or AppPage.Graph or AppPage.Contribute or AppPage.Donate;
 
 	private const int UpdateInterval = 6;
 
@@ -59,22 +62,14 @@ public partial class MainWindow : Window
 	public static readonly SteeringEffectsPage _steeringEffectsPage = new();
 	public static readonly PedalsPage _pedalsPage = new();
 	public static readonly ControllerProfilesPage _controllerProfilesPage = new();
-	public static readonly TyphoonWindPage _typhoonWindPage = new();
 	public static readonly GTensionerPage _gTensionerPage = new();
 	public static readonly OverlaysPage _overlaysPage = new();
 	public static readonly SoundsPage _soundsPage = new();
-	public static readonly SpeechToTextPage _speechToTextPage = new();
-	public static readonly CommentaryPage _commentary = new();
-	public static readonly TradingPaintsPage _tradingPaintsPage = new();
 	public static readonly AccessibilityPage _accessibilityPage = new();
 	public static readonly SimulatorPage _simulatorPage = new();
 	public static readonly GameBridgePage _gameBridgePage = new();
-	public static readonly AdminBoxxPage _adminBoxxPage = new();
-	public static readonly TrophyBoxxPage _trophyBoxxPage = new();
 	public static readonly AppManagerPage _appManagerPage = new();
 	public static readonly AppSettingsPage _appSettingsPage = new();
-	public static readonly ContributePage _contributePage = new();
-	public static readonly DonatePage _donatePage = new();
 
 	private string? _installerFilePath = null;
 	private bool _initialized = false;
@@ -97,23 +92,9 @@ public partial class MainWindow : Window
 
 		_appSettingsPage.UpdateLanguageOptions();
 
-#if ADMINBOXX
-
-		var iconUri = new Uri( "pack://application:,,,/MarvinsAIRARefactored;component/Artwork/AppIcon/adminboxx.ico" );
-
-#else
-
 		var iconUri = new Uri( "pack://application:,,,/MarvinsAIRARefactored;component/Artwork/AppIcon/maira-universal.ico" );
 
-#endif
-
 		Icon = BitmapFrame.Create( iconUri );
-
-#if ADMINBOXX
-
-		PreviewKeyDown += DeveloperPagesUnlock_PreviewKeyDown;
-
-#endif
 
 		app.Logger.WriteLine( "[MainWindow] <<< Constructor" );
 	}
@@ -185,12 +166,6 @@ public partial class MainWindow : Window
 			// rebuilt when a setting changes, so a runtime language switch needs an explicit refresh.
 			MarvinsAIRARefactored.DataContext.DataContext.Instance.Settings.UpdateLocalizedStrings();
 
-#if ADMINBOXX
-
-			Title = MarvinsAIRARefactored.DataContext.DataContext.Instance.Localization[ "AdminBoxx" ] + " " + Misc.GetVersion();
-
-#else
-
 			Title = MarvinsAIRARefactored.DataContext.DataContext.Instance.Localization[ "AppTitle" ] + " " + Misc.GetVersion();
 
 			_racingWheelPage.UpdateSteeringDeviceOptions();
@@ -205,19 +180,11 @@ public partial class MainWindow : Window
 
 			_soundsPage.UpdateOutputDeviceOptions();
 
-			_speechToTextPage.OnPageActivated();
-
-			_commentary.OnPageActivated();
-
 			_appSettingsPage.UpdateDefaultPageOptions();
 
 			_gameBridgePage.Update();
 
 			_accessibilityPage.Update();
-
-#endif
-
-			// these pages are also in the AdminBoxx build (G Tensioner once the developer pages are unlocked)
 
 			_gTensionerPage.UpdateAxisModeOptions();
 			_gTensionerPage.UpdateSeatOfPantsAlgorithmOptions();
@@ -259,20 +226,6 @@ public partial class MainWindow : Window
 
 				statusStyle = MairaStatusBar.StatusStyleEnum.Warning;
 			}
-			else if ( app.AdminBoxx.IsUpdating )
-			{
-				statusText1 = localization[ "AdminBoxxIsUpdating" ];
-				statusText2 = $"{app.AdminBoxx.UpdateProgressPercent}{localization[ "Percent" ]}";
-
-				statusStyle = MairaStatusBar.StatusStyleEnum.Warning;
-			}
-			else if ( app.TrophyBoxx.IsUpdating )
-			{
-				statusText1 = localization[ "TrophyBoxxIsUpdating" ];
-				statusText2 = $"{app.TrophyBoxx.UpdateProgressPercent}{localization[ "Percent" ]}";
-
-				statusStyle = MairaStatusBar.StatusStyleEnum.Warning;
-			}
 			else if ( app.Simulator.IsConnected )
 			{
 				statusText1 = app.Simulator.CarScreenName == string.Empty ? localization[ "Default" ] : app.Simulator.CarScreenName;
@@ -297,7 +250,6 @@ public partial class MainWindow : Window
 			StatusBar.StatusStyle = statusStyle;
 		} );
 	}
-
 
 	public void UpdatePedalsDevice()
 	{
@@ -335,15 +287,8 @@ public partial class MainWindow : Window
 
 			if ( MarvinsAIRARefactored.DataContext.DataContext.Instance.Settings.AppMinimizeToSystemTray )
 			{
-#if !ADMINBOXX
 
 				var resourceStream = Application.GetResourceStream( new Uri( "pack://application:,,,/MarvinsAIRARefactored;component/Artwork/AppIcon/maira-universal.ico" ) ).Stream;
-
-#else
-
-				var resourceStream = Application.GetResourceStream( new Uri( "pack://application:,,,/MarvinsAIRARefactored;component/Artwork/AppIcon/adminboxx.ico" ) ).Stream;
-
-#endif
 
 				_notifyIcon = new()
 				{
@@ -352,12 +297,6 @@ public partial class MainWindow : Window
 					Text = localization[ "AppTitle" ],
 					ContextMenuStrip = new ContextMenuStrip()
 				};
-
-#if ADMINBOXX
-
-				_notifyIcon.Text = localization[ "AdminBoxx" ];
-
-#endif
 
 				_notifyIcon.ContextMenuStrip.Items.Add( localization[ "ShowWindow" ], null, ( s, e ) => MakeWindowVisible() );
 				_notifyIcon.ContextMenuStrip.Items.Add( localization[ "ResetWindowPosition" ], null, ( s, e ) => ResetWindowPosition() );
@@ -716,101 +655,6 @@ public partial class MainWindow : Window
 
 		app.Logger.WriteLine( "[MainWindow] <<< OpenTuningProfilesWindow" );
 	}
-
-#if ADMINBOXX
-
-	#region Developer pages unlock (AdminBoxx build)
-
-	// Typing this word (letters only, not case sensitive) while the AdminBoxx app is the foreground window
-	// reveals the hidden device pages (TrophyBoxx, Typhoon Wind, G Tensioner). Typing it again hides them.
-	public const string DeveloperPagesUnlockSequence = "boxxdev";
-
-	private string _developerPagesTypedLetters = string.Empty;
-
-	private void DeveloperPagesUnlock_PreviewKeyDown( object sender, System.Windows.Input.KeyEventArgs e )
-	{
-		var key = ( e.Key == Key.System ) ? e.SystemKey : e.Key;
-
-		// shift / caps lock / etc. must not break up the sequence
-		if ( key is Key.LeftShift or Key.RightShift or Key.CapsLock or Key.LeftCtrl or Key.RightCtrl or Key.LeftAlt or Key.RightAlt )
-		{
-			return;
-		}
-
-		if ( ( key < Key.A ) || ( key > Key.Z ) )
-		{
-			_developerPagesTypedLetters = string.Empty;
-
-			return;
-		}
-
-		var typedLetter = (char) ( 'a' + ( key - Key.A ) );
-
-		_developerPagesTypedLetters += typedLetter;
-
-		if ( _developerPagesTypedLetters.Length > DeveloperPagesUnlockSequence.Length )
-		{
-			_developerPagesTypedLetters = _developerPagesTypedLetters[ ^DeveloperPagesUnlockSequence.Length.. ];
-		}
-
-		if ( _developerPagesTypedLetters == DeveloperPagesUnlockSequence )
-		{
-			_developerPagesTypedLetters = string.Empty;
-
-			ToggleDeveloperPages();
-		}
-	}
-
-	private void ToggleDeveloperPages()
-	{
-		var app = App.Instance!;
-
-		var settings = MarvinsAIRARefactored.DataContext.DataContext.Instance.Settings;
-
-		var unlocked = !settings.AppDeveloperPagesUnlocked;
-
-		app.Logger.WriteLine( $"[MainWindow] ToggleDeveloperPages >>> (unlocked: {unlocked})" );
-
-		settings.AppDeveloperPagesUnlocked = unlocked;
-
-		if ( !unlocked )
-		{
-			// hidden pages must not leave hardware running in the background with no way to switch it off
-
-			if ( app.TrophyBoxx.IsConnected )
-			{
-				app.TrophyBoxx.Disconnect();
-			}
-
-			if ( app.TyphoonWind.IsConnected )
-			{
-				app.TyphoonWind.TestLeft( false );
-				app.TyphoonWind.TestRight( false );
-				app.TyphoonWind.Disconnect();
-			}
-
-			if ( app.GTensioner.IsConnected )
-			{
-				app.GTensioner.Disconnect();
-			}
-
-			_typhoonWindPage.ConnectToWind_MairaSwitch.IsOn = false;
-			_gTensionerPage.ConnectToGt_MairaSwitch.IsOn = false;
-		}
-
-		NavigationSidebar.UpdateMenuItemVisibility();
-
-		// landing on the first revealed page (or back on the AdminBoxx page) is the confirmation that it worked
-		NavigationSidebar.SelectedAppPage = unlocked ? AppPage.TrophyBoxx : AppPage.AdminBoxx;
-
-		app.AudioManager.Play( "adminboxx_tone", settings.AdminBoxxVolume );
-
-		app.Logger.WriteLine( "[MainWindow] <<< ToggleDeveloperPages" );
-	}
-
-	#endregion
-
-#endif
 
 	public void NavigateToOverlaySection( OverlaysPage.OverlaySection section )
 	{

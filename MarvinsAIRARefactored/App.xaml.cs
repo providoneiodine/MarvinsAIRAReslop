@@ -19,18 +19,11 @@ namespace MarvinsAIRARefactored;
 
 public partial class App : Application
 {
-#if !ADMINBOXX
 
 	public const string AppName = "MAIRA";
 
 	// the documents folder's name before the "Refactored" naming was retired - see MigrateLegacyDocumentsFolder
 	private const string LegacyAppName = "MarvinsAIRA Refactored";
-
-#else
-
-	public const string AppName = "AdminBoxx";
-
-#endif
 
 	public static string DocumentsFolder { get; } = Path.Combine( Environment.GetFolderPath( Environment.SpecialFolder.MyDocuments ), AppName );
 
@@ -52,7 +45,6 @@ public partial class App : Application
 	// must not stop the app from starting.
 	private static void MigrateLegacyDocumentsFolder()
 	{
-#if !ADMINBOXX
 		try
 		{
 			var legacyFolder = Path.Combine( Environment.GetFolderPath( Environment.SpecialFolder.MyDocuments ), LegacyAppName );
@@ -96,10 +88,7 @@ public partial class App : Application
 		{
 			_documentsFolderMigrationMessage = $"Documents folder migration failed: {exception.Message.Trim()}";
 		}
-#endif
 	}
-
-#if !ADMINBOXX
 
 	// Moves every file under sourceFolder into targetFolder (recursively). On a name collision the losing copy
 	// is put into backupFolder under the same relative path (the backup folder is only created if something
@@ -155,8 +144,6 @@ public partial class App : Application
 		}
 	}
 
-#endif
-
 	private static bool IsInDesignMode => System.ComponentModel.DesignerProperties.GetIsInDesignMode( new DependencyObject() );
 
 	public static App? Instance { get; private set; }
@@ -168,8 +155,6 @@ public partial class App : Application
 	public SettingsFile SettingsFile { get; private set; } = null!;
 	public Graph Graph { get; private set; } = null!;
 	public Pedals Pedals { get; private set; } = null!;
-	public AdminBoxx AdminBoxx { get; private set; } = null!;
-	public TrophyBoxx TrophyBoxx { get; private set; } = null!;
 	public new MainWindow MainWindow { get; private set; } = null!;
 	public RacingWheel RacingWheel { get; private set; } = null!;
 	public ChatQueue ChatQueue { get; private set; } = null!;
@@ -186,14 +171,9 @@ public partial class App : Application
 	public Drivers Drivers { get; private set; } = null!;
 	public TimingMarkers TimingMarkers { get; private set; } = null!;
 	public Telemetry Telemetry { get; private set; } = null!;
-	public TextToSpeech TextToSpeech { get; private set; } = null!;
-	public Commentary Commentary { get; private set; } = null!;
-	public SpeechToText SpeechToText { get; private set; } = null!;
-	public TyphoonWind TyphoonWind { get; private set; } = null!;
 	public GTensioner GTensioner { get; private set; } = null!;
 	public LogitechWheel LogitechWheel { get; private set; } = null!;
 	public HidHotPlugMonitor HidHotPlugMonitor { get; private set; } = null!;
-	public TradingPaints TradingPaints { get; private set; } = null!;
 	public AppManager AppManager { get; private set; } = null!;
 	public GameBridge GameBridge { get; private set; } = null!;
 	public Components.Accessibility Accessibility { get; private set; } = null!;
@@ -201,7 +181,6 @@ public partial class App : Application
 	public GripOMeterWindow? GripOMeterWindow { get; set; }
 	public GapMonitorWindow? GapMonitorWindow { get; set; }
 	public DeltaMonitorWindow? DeltaMonitorWindow { get; set; }
-	public SpeechToTextWindow? SpeechToTextWindow { get; set; }
 	public GraphWindow? GraphWindow { get; set; }
 
 	// Transient (not persisted) - when true, all overlay windows are made visible and draggable
@@ -245,8 +224,6 @@ public partial class App : Application
 		SettingsFile = new();
 		Graph = new();
 		Pedals = new();
-		AdminBoxx = new();
-		TrophyBoxx = new();
 		MainWindow = new();
 		RacingWheel = new();
 		ChatQueue = new();
@@ -263,14 +240,9 @@ public partial class App : Application
 		Drivers = new();
 		TimingMarkers = new();
 		Telemetry = new();
-		TextToSpeech = new();
-		Commentary = new();
-		SpeechToText = new();
-		TyphoonWind = new();
 		GTensioner = new();
 		LogitechWheel = new();
 		HidHotPlugMonitor = new();
-		TradingPaints = new();
 		AppManager = new();
 		GameBridge = new();
 		Accessibility = new();
@@ -361,11 +333,7 @@ public partial class App : Application
 		app.Logger.WriteLine( "[App] <<< ShowFatalError" );
 	}
 
-#if !ADMINBOXX
 	private async void App_Startup( object sender, StartupEventArgs e )
-#else
-	private void App_Startup( object sender, StartupEventArgs e )
-#endif
 	{
 		if ( IsInDesignMode )
 		{
@@ -387,8 +355,6 @@ public partial class App : Application
 		// Mirror every window's layout for right-to-left languages. Registered before any window is
 		// shown so the splash screen and all dialogs/overlays pick it up automatically.
 		Misc.RegisterGlobalFlowDirectionHandler();
-
-#if !ADMINBOXX
 
 	DataContext.DataContext.Instance.Settings.AppCurrentLanguageCode = DataContext.DataContext.Instance.Localization.ChooseInitialLanguage();
 
@@ -413,8 +379,6 @@ public partial class App : Application
 
 		initializeAction();
 	}
-
-#endif
 
 		InitializeRuntimeComponents();
 
@@ -466,16 +430,11 @@ public partial class App : Application
 					Directory.CreateDirectory( DocumentsFolder );
 				}
 
-#if !ADMINBOXX
-
 				RunStartupStep( "InitializingTopLevelWindow", TopLevelWindow.Initialize );
-				RunStartupStep( "InitializingAudioManager", AudioManager.Initialize ); // must be called before AdminBoxx.Initialize()
-				RunStartupStep( "InitializingAdminBoxx", AdminBoxx.Initialize );
+				RunStartupStep( "InitializingAudioManager", AudioManager.Initialize );
 				RunStartupStep( "InitializingSimulator", Simulator.Initialize );
 				RunStartupStep( "InitializingDirectInput", DirectInput.Initialize );
 				RunStartupStep( "InitializingStreamDeck", StreamDeck.Initialize );
-				RunStartupStep( "InitializingTextToSpeech", TextToSpeech.Initialize );
-				RunStartupStep( "InitializingCommentary", () => Commentary.Initialize() );
 				RunStartupStep( "InitializingCloudService", CloudService.Initialize );
 				RunStartupStep( "InitializingGraph", Graph.Initialize );
 				RunStartupStep( "InitializingPedals", Pedals.Initialize );
@@ -489,23 +448,9 @@ public partial class App : Application
 				RunStartupStep( "InitializingGTensioner", GTensioner.Initialize );
 				RunStartupStep( "InitializingHidHotPlugMonitor", HidHotPlugMonitor.Initialize );
 				RunStartupStep( "InitializingLogitechWheel", LogitechWheel.Initialize );
-				RunStartupStep( "InitializingTradingPaints", TradingPaints.Initialize );
 				RunStartupStep( "InitializingGameBridge", GameBridge.Initialize );
 				RunStartupStep( "InitializingAccessibility", Accessibility.Initialize );
 				RunStartupStep( "InitializingSettingsFile", SettingsFile.Initialize );
-
-#else
-
-				TopLevelWindow.Initialize();
-				AudioManager.Initialize(); // must be called before AdminBoxx.Initialize()
-				AdminBoxx.Initialize();
-				Simulator.Initialize();
-				DirectInput.Initialize();
-				StreamDeck.Initialize();
-				GTensioner.Initialize(); // the G Tensioner page is available once the developer pages are unlocked
-				SettingsFile.Initialize();
-
-#endif
 
 				var settings = DataContext.DataContext.Instance.Settings;
 
@@ -546,19 +491,11 @@ public partial class App : Application
 
 				MainWindow.Resources = Current.Resources;
 
-#if !ADMINBOXX
-
 				RunStartupStep( "InitializingMainWindow", MainWindow.Initialize );
 				base.MainWindow = MainWindow;
 				ShutdownMode = ShutdownMode.OnMainWindowClose;
 				startupWindow?.Close();
 				startupWindow = null;
-
-#else
-
-				MainWindow.Initialize();
-
-#endif
 
 				var showWindow = true;
 
@@ -608,8 +545,6 @@ public partial class App : Application
 
 				_timer.Start();
 
-#if !ADMINBOXX
-
 				if ( showWindow && !DataContext.DataContext.Instance.Settings.AppWizardHasRun )
 				{
 					var wizardWindow = new Windows.WizardWindow
@@ -620,53 +555,16 @@ public partial class App : Application
 					wizardWindow.ShowDialog();
 				}
 
-#endif
-
-#if ADMINBOXX
-
-				// the device pages are hidden until they are unlocked, so a hidden device must not connect on its own
-				var devicePagesAvailable = settings.AppDeveloperPagesUnlocked;
-
-#else
-
-				const bool devicePagesAvailable = true;
-
-#endif
-
-				if ( devicePagesAvailable && settings.TyphoonWindConnectOnStartup )
-				{
-					TyphoonWind.Connect();
-				}
-
-				if ( devicePagesAvailable && settings.GTensionerConnectOnStartup )
+				if ( settings.GTensionerConnectOnStartup )
 				{
 					GTensioner.Connect();
 				}
-
-				if ( settings.AdminBoxxConnectOnStartup )
-				{
-					AdminBoxx.Connect();
-				}
-
-#if ADMINBOXX
-
-				// TrophyBoxx is only offered in the AdminBoxx build (behind the developer pages unlock)
-				if ( devicePagesAvailable && settings.TrophyBoxxConnectOnStartup )
-				{
-					TrophyBoxx.Connect();
-				}
-
-#endif
-
-#if !ADMINBOXX
 
 				// "Check For Updates On Startup" - an explicit per-launch check, independent of the interval.
 				if ( DataContext.DataContext.Instance.Settings.AppCheckForUpdates )
 				{
 					await CloudService.CheckForUpdates( false );
 				}
-
-#endif
 
 				Simulator.Start();
 
@@ -731,18 +629,12 @@ public partial class App : Application
 			_workerThread.Join( 5000 );
 		}
 
-		SpeechToTextWindow?.Close();
 		GripOMeterWindow?.Close();
 		GapMonitorWindow?.Close();
 		DeltaMonitorWindow?.Close();
 		GraphWindow?.Close();
 
-		_ = SpeechToText.DisableAsync();
-		TextToSpeech.Dispose();
-
 		Simulator.Shutdown();
-		AdminBoxx.Shutdown();
-		TrophyBoxx.Shutdown();
 		AppManager.Shutdown();
 		DirectInput.Shutdown();
 
@@ -760,18 +652,13 @@ public partial class App : Application
 			Logger.WriteLine( $"[App] TopLevelWindow.Dispose failed: {exception.Message}" );
 		}
 
-#if !ADMINBOXX
-
 		LogitechWheel.Shutdown();
 		LFE.Shutdown();
 		PlayoutTimer.Shutdown();
 		VirtualJoystick.Shutdown();
 		Telemetry.Shutdown();
-		TradingPaints.Shutdown();
 		GameBridge.Shutdown();
 		Accessibility.Shutdown();
-
-#endif
 
 		Logger.WriteLine( "[App] <<< App_Exit" );
 
@@ -970,22 +857,9 @@ public partial class App : Application
 					try
 					{
 						app.SettingsFile.Tick( app );
-						app.AdminBoxx.Tick( app );
-						app.TrophyBoxx.Tick( app );
 						app.ChatQueue.Tick( app );
 						app.MainWindow.Tick( app );
 						app.Simulator.Tick( app );
-
-#if ADMINBOXX
-
-						// the device pages only exist once the developer pages are unlocked
-						if ( DataContext.DataContext.Instance.Settings.AppDeveloperPagesUnlocked )
-						{
-							app.TyphoonWind.Tick( app );
-							app.GTensioner.Tick( app );
-						}
-
-#else
 
 						app.RacingWheel.Tick( app );
 						app.Pedals.Tick( app );
@@ -998,8 +872,6 @@ public partial class App : Application
 						app.VirtualJoystick.Tick( app );
 						app.TimingMarkers.Tick( app );
 						app.Telemetry.Tick( app );
-						app.Commentary.Tick( app );
-						app.TyphoonWind.Tick( app );
 						app.GTensioner.Tick( app );
 						app.LogitechWheel.Tick( app );
 						app.CloudService.Tick( app );
@@ -1007,9 +879,7 @@ public partial class App : Application
 						app.GripOMeterWindow?.Tick( app );
 						app.GapMonitorWindow?.Tick( app );
 						app.DeltaMonitorWindow?.Tick( app );
-						app.SpeechToTextWindow?.Tick( app );
 
-#endif
 					}
 					catch ( Exception exception )
 					{
@@ -1144,44 +1014,6 @@ public partial class App : Application
 		} );
 	}
 
-	public void EnsureSpeechToTextWindowExists()
-	{
-		var app = App.Instance!;
-
-		app.Dispatcher.InvokeAsync( () =>
-		{
-			if ( SpeechToTextWindow == null )
-			{
-				Dispatcher.Invoke( () =>
-				{
-					Logger.WriteLine( "[App] Creating SpeechToTextWindow" );
-
-					SpeechToTextWindow = new();
-				} );
-			}
-		} );
-	}
-
-	public void DestroySpeechToTextWindow()
-	{
-		var app = App.Instance!;
-
-		app.Dispatcher.InvokeAsync( () =>
-		{
-			if ( SpeechToTextWindow != null )
-			{
-				Dispatcher.Invoke( () =>
-				{
-					Logger.WriteLine( "[App] Destroying SpeechToTextWindow" );
-
-					SpeechToTextWindow.Close();
-
-					SpeechToTextWindow = null;
-				} );
-			}
-		} );
-	}
-
 	public void EnsureGraphWindowExists()
 	{
 		var app = App.Instance!;
@@ -1279,27 +1111,6 @@ public partial class App : Application
 			else
 			{
 				DestroyDeltaMonitorWindow();
-			}
-		} );
-	}
-
-	public void UpdateSpeechToTextWindowVisibility()
-	{
-		var app = App.Instance!;
-
-		app.Dispatcher.InvokeAsync( () =>
-		{
-			var settings = DataContext.DataContext.Instance.Settings;
-
-			if ( OverlaysDraggable && settings.SpeechToTextEnabled )
-			{
-				EnsureSpeechToTextWindowExists();
-
-				SpeechToTextWindow?.MakeDraggable();
-			}
-			else
-			{
-				DestroySpeechToTextWindow();
 			}
 		} );
 	}

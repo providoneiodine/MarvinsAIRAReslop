@@ -18,16 +18,8 @@
     <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
     <IncludePackageReferencesDuringMarkupCompilation>true</IncludePackageReferencesDuringMarkupCompilation>
   </PropertyGroup>
-  <!-- Scripted AdminBoxx publish (build-adminboxx.ps1) passes /p:BuildAdminBoxx=true so a
-       Release build gets the ADMINBOXX define without manually toggling project settings.
-       Inactive for normal builds, so it doesn't affect MAIRA or the manual VS workflow. -->
-  <PropertyGroup Condition="'$(BuildAdminBoxx)'=='true'">
-    <DefineConstants>$(DefineConstants);ADMINBOXX</DefineConstants>
-  </PropertyGroup>
   <ItemGroup>
     <None Remove="Artwork\Buttons\eye.png" />
-    <None Remove="Artwork\Buttons\fan-orange.png" />
-    <None Remove="Artwork\Buttons\fan.png" />
     <None Remove="Artwork\Buttons\key.png" />
     <None Remove="Artwork\Buttons\grid.png" />
     <None Remove="Artwork\Buttons\knob-minus.png" />
@@ -93,46 +85,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="AdminBoxx\code.py" />
-    <EmbeddedResource Include="TrophyBoxx\code.py" />
     <EmbeddedResource Include="BuiltInGraphs\*.mairagraph" />
-    <EmbeddedResource Include="TTS\ar-SA.json" />
-    <EmbeddedResource Include="TTS\bg-BG.json" />
-    <EmbeddedResource Include="TTS\ca-ES.json" />
-    <EmbeddedResource Include="TTS\cs-CZ.json" />
-    <EmbeddedResource Include="TTS\cy-GB.json" />
-    <EmbeddedResource Include="TTS\da-DK.json" />
-    <EmbeddedResource Include="TTS\de-DE.json" />
-    <EmbeddedResource Include="TTS\en-US.json" />
-    <EmbeddedResource Include="TTS\es-ES.json" />
-    <EmbeddedResource Include="TTS\es-MX.json" />
-    <EmbeddedResource Include="TTS\et-EE.json" />
-    <EmbeddedResource Include="TTS\fi-FI.json" />
-    <EmbeddedResource Include="TTS\fr-CA.json" />
-    <EmbeddedResource Include="TTS\fr-FR.json" />
-    <EmbeddedResource Include="TTS\he-IL.json" />
-    <EmbeddedResource Include="TTS\hi-IN.json" />
-    <EmbeddedResource Include="TTS\hu-HU.json" />
-    <EmbeddedResource Include="TTS\hy-AM.json" />
-    <EmbeddedResource Include="TTS\it-IT.json" />
-    <EmbeddedResource Include="TTS\ja-JP.json" />
-    <EmbeddedResource Include="TTS\ko-KR.json" />
-    <EmbeddedResource Include="TTS\lv-LV.json" />
-    <EmbeddedResource Include="TTS\nb-NO.json" />
-    <EmbeddedResource Include="TTS\nl-NL.json" />
-    <EmbeddedResource Include="TTS\pl-PL.json" />
-    <EmbeddedResource Include="TTS\pt-BR.json" />
-    <EmbeddedResource Include="TTS\pt-PT.json" />
-    <EmbeddedResource Include="TTS\ro-RO.json" />
-    <EmbeddedResource Include="TTS\ru-RU.json" />
-    <EmbeddedResource Include="TTS\sk-SK.json" />
-    <EmbeddedResource Include="TTS\sv-SE.json" />
-    <EmbeddedResource Include="TTS\th-TH.json" />
-    <EmbeddedResource Include="TTS\tr-TR.json" />
-    <EmbeddedResource Include="TTS\uk-UA.json" />
-    <EmbeddedResource Include="TTS\zh-Hans.json" />
-    <EmbeddedResource Include="TTS\zh-Hant.json" />
-    <Resource Include="Artwork\AppIcon\adminboxx.ico" />
     <Resource Include="Artwork\AppIcon\maira-universal.ico" />
     <Resource Include="Artwork\Buttons\app-menu.png" />
     <Resource Include="Artwork\Buttons\browse.png" />
@@ -149,8 +102,6 @@
     <Resource Include="Artwork\Buttons\drag.png" />
     <Resource Include="Artwork\Buttons\export.png" />
     <Resource Include="Artwork\Buttons\eye.png" />
-    <Resource Include="Artwork\Buttons\fan-orange.png" />
-    <Resource Include="Artwork\Buttons\fan.png" />
     <Resource Include="Artwork\Buttons\import.png" />
     <Resource Include="Artwork\Buttons\key.png" />
     <Resource Include="Artwork\Buttons\knob-middle-default.png" />
@@ -224,7 +175,6 @@
     <Resource Include="Artwork\Flags\thailand_fluttering_flag_64.png" />
     <Resource Include="Artwork\Flags\turkey_fluttering_flag_64.png" />
     <Resource Include="Artwork\Flags\ukraine_fluttering_flag_64.png" />
-    <Resource Include="Artwork\Misc\adminboxx-logo.png" />
     <Resource Include="Artwork\Misc\app-menu-helmet.png" />
     <Resource Include="Artwork\Misc\app-menu-logo.png" />
     <Resource Include="Artwork\Misc\buy-me-a-coffee-logo.png" />
@@ -238,8 +188,6 @@
     <Resource Include="Artwork\Misc\simagic-logo-light.png" />
     <Resource Include="Artwork\Misc\splash-screen.png" />
     <Resource Include="Artwork\Misc\splash-screen-mask.png" />
-    <Resource Include="Artwork\Misc\trading-paints.png" />
-    <Resource Include="Artwork\Misc\trading-paints-light.png" />
     <Resource Include="Artwork\Misc\wizard-two-thumbs-up.png" />
     <Resource Include="Artwork\Misc\wizard.png" />
     <Resource Include="Artwork\Misc\world-wide-web.png" />
@@ -258,7 +206,6 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="OpenMacroBoard.SDK" Version="6.1.0" />
     <PackageReference Include="SharpDX.DirectInput" Version="4.2.0" />
-    <PackageReference Include="SharpZipLib" Version="1.4.2" />
     <PackageReference Include="StreamDeckSharp" Version="6.1.0" />
     <PackageReference Include="System.IO.Ports" Version="10.0.10" />
     <PackageReference Include="System.Management" Version="10.0.10" />
@@ -304,20 +251,10 @@
     <Exec Command="xcopy /S /D &quot;$(ProjectDir)..\InnoSetup\SimHub\*&quot; &quot;$(registry:HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders@Personal)\MAIRA\SimHub\&quot; /Y /I" />
     <Exec Command="xcopy /S /D &quot;$(ProjectDir)..\InnoSetup\Sounds\*&quot; &quot;$(registry:HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders@Personal)\MAIRA\Sounds\&quot; /Y /I" />
 
-    <Exec Command="xcopy /S /D &quot;$(ProjectDir)..\InnoSetup\Sounds\AdminBoxx\*&quot; &quot;$(registry:HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders@Personal)\AdminBoxx\Sounds\AdminBoxx\&quot; /Y /I" />
   </Target>
 
-  <Choose>
-    <When Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('$(DefineConstants)', '(?:^|;)ADMINBOXX(?:;|$)'))">
-      <PropertyGroup>
-        <ApplicationIcon>Artwork\AppIcon\adminboxx.ico</ApplicationIcon>
-      </PropertyGroup>
-    </When>
-    <Otherwise>
-      <PropertyGroup>
-        <ApplicationIcon>Artwork\AppIcon\maira-universal.ico</ApplicationIcon>
-      </PropertyGroup>
-    </Otherwise>
-  </Choose>
+  <PropertyGroup>
+    <ApplicationIcon>Artwork\AppIcon\maira-universal.ico</ApplicationIcon>
+  </PropertyGroup>
 
 </Project>

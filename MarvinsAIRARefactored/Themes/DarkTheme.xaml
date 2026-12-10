@@ -168,6 +168,5 @@
 
     <!-- Original logos with white text for dark theme -->
     <BitmapImage x:Key="Image.SimagicLogo" UriSource="/MarvinsAIRARefactored;component/Artwork/Misc/simagic-logo.png" />
-    <BitmapImage x:Key="Image.TradingPaintsLogo" UriSource="/MarvinsAIRARefactored;component/Artwork/Misc/trading-paints.png" />
 
 </ResourceDictionary>

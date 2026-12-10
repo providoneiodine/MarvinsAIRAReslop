@@ -297,7 +297,7 @@ public static class MappableActionCatalog
 		} );
 	}
 
-	// Plain knob (no chat message) - Pedals, TyphoonWind, Sounds, AdminBoxx
+	// Plain knob (no chat message) - Pedals, Sounds
 	private static void PlainKnob( List<MappableAction> list, string category, string groupKey, string labelKey, string propBase, float delta, int index = 0 )
 	{
 		list.Add( new MappableAction
@@ -592,12 +592,6 @@ public static class MappableActionCatalog
 		PlainKnob( list, "Pedals", "ClutchSlip", "Frequency", "PedalsClutchSlipFrequency", 0.01f );
 		PlainKnob( list, "Pedals", "OtherFeatures", "NoiseDamper", "PedalsNoiseDamper", 0.01f );
 
-		// ----- TyphoonWind -----
-
-		PlainKnob( list, "TyphoonWind", "Settings", "MasterWindPower", "TyphoonWindMasterWindPower", 0.01f );
-		PlainKnob( list, "TyphoonWind", "Settings", "MinimumSpeed", "TyphoonWindMinimumSpeed", 0.5f );
-		PlainKnob( list, "TyphoonWind", "Settings", "TyphoonWindCurving", "TyphoonWindCurving", 0.01f );
-
 		// ----- Sounds -----
 
 		PlainKnob( list, "Sounds", "Master", "Volume", "SoundsMasterVolume", 0.01f );
@@ -633,15 +627,6 @@ public static class MappableActionCatalog
 		PlainKnob( list, "Sounds", "RecordingStopped", "Volume", "SoundsRecordingStoppedVolume", 0.01f );
 		PlainKnob( list, "Sounds", "RecordingStopped", "FrequencyRatio", "SoundsRecordingStoppedFrequencyRatio", 0.01f );
 
-		// ----- AdminBoxx -----
-
-		PlainKnob( list, "AdminBoxx", "Display", "Brightness", "AdminBoxxBrightness", 0.01f );
-		PlainKnob( list, "AdminBoxx", "Audio", "Volume", "AdminBoxxVolume", 0.01f );
-
-		// ----- Trading paints -----
-
-		Trigger( list, "TradingPaintsRedownloadButtonMappings", "TradingPaints", "Settings", "RedownloadPaintFiles", app => app.TradingPaints.Reset() );
-
 		// ----- Accessibility -----
 
 		PlainKnob( list, "Accessibility", "SteeringOutput", "WheelbaseRotationRange", "AccessibilityWheelbaseRange", 10f );
@@ -665,15 +650,6 @@ public static class MappableActionCatalog
 		PlainKnob( list, "Accessibility", "ForceFeedback", "LeftTurnStrength", "AccessibilityLeftFFBStrength", 0.05f );
 		PlainKnob( list, "Accessibility", "ForceFeedback", "RightTurnStrength", "AccessibilityRightFFBStrength", 0.05f );
 		PlainKnob( list, "Accessibility", "ForceFeedback", "CenteringHelp", "AccessibilityCenteringHelp", 0.05f );
-
-		// ----- Commentary -----
-
-		Trigger( list, "CommentaryEnabledButtonMappings", "Commentary", "Master", "Enabled", app =>
-		{
-			var settings = S;
-
-			settings.CommentaryEnabled = !settings.CommentaryEnabled;
-		} );
 
 		// ----- App settings -----
 

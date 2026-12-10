@@ -3107,12 +3107,6 @@
   <data name="NavGroupDriving" xml:space="preserve">
     <value>Driving</value>
   </data>
-  <data name="NavGroupRigHardware" xml:space="preserve">
-    <value>Rig hardware</value>
-  </data>
-  <data name="NavGroupSoundAndVoice" xml:space="preserve">
-    <value>Sound and voice</value>
-  </data>
   <data name="NavGroupSimAndApps" xml:space="preserve">
     <value>Sim and apps</value>
   </data>

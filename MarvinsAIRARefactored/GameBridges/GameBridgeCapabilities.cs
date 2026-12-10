@@ -10,11 +10,10 @@ public enum GameBridgeCapabilities
 	TireRumble = 1 << 2,
 	SpotterCarLeftRight = 1 << 3,
 	IncidentCount = 1 << 4,
-	TradingPaints = 1 << 5,
 	PitCommands = 1 << 6,
 	ReplayControl = 1 << 7,
 	ChatCommands = 1 << 8,
 	CameraControl = 1 << 9,
 
-	All = SteeringWheelTorque360Hz | ShockVelocities | TireRumble | SpotterCarLeftRight | IncidentCount | TradingPaints | PitCommands | ReplayControl | ChatCommands | CameraControl
+	All = SteeringWheelTorque360Hz | ShockVelocities | TireRumble | SpotterCarLeftRight | IncidentCount | PitCommands | ReplayControl | ChatCommands | CameraControl
 }

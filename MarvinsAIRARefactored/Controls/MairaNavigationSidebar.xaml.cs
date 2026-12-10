@@ -7,12 +7,6 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
 
-#if ADMINBOXX
-
-using System.Windows.Media.Imaging;
-
-#endif
-
 using static MarvinsAIRARefactored.Windows.MainWindow;
 
 using UserControl = System.Windows.Controls.UserControl;
@@ -101,12 +95,6 @@ public partial class MairaNavigationSidebar : UserControl
 	{
 		InitializeComponent();
 
-#if ADMINBOXX
-
-		LogoImage.Source = new BitmapImage( new Uri( "pack://application:,,,/MarvinsAIRARefactored;component/Artwork/Misc/adminboxx-logo.png", UriKind.Absolute ) );
-		LogoImage.Visibility = Visibility.Visible;
-
-#endif
 	}
 
 	#region Dependency Properties
@@ -188,52 +176,21 @@ public partial class MairaNavigationSidebar : UserControl
 		_contentScrollViewer = contentScrollViewer;
 		_contentScrollViewer.ScrollChanged += ContentScrollViewer_ScrollChanged;
 
-#if ADMINBOXX
-
-		// AdminBoxx has only a few pages, so they sit in one plain list. The device pages stay hidden until they
-		// are unlocked by typing MainWindow.DeveloperPagesUnlockSequence.
-		bool DeveloperPagesUnlocked() => settings.AppDeveloperPagesUnlocked;
-
-		var pages = AddGroup( null );
-
-		AddPage( pages, AppPage.AdminBoxx, _adminBoxxPage );
-		AddPage( pages, AppPage.TrophyBoxx, _trophyBoxxPage, DeveloperPagesUnlocked );
-		AddPage( pages, AppPage.TyphoonWind, _typhoonWindPage, DeveloperPagesUnlocked );
-		AddPage( pages, AppPage.GTensioner, _gTensionerPage, DeveloperPagesUnlocked );
-		AddPage( pages, AppPage.AppManager, _appManagerPage );
-		AddPage( pages, AppPage.AppSettings, _appSettingsPage );
-
-#else
-
-		// AdminBoxx is English-only
-		bool IsEnglish() => settings.AppCurrentLanguageCode == "default";
-
-		// what the driver feels through the wheel and pedals - the pages visited most
+		// what the driver feels and hears from the car - the pages visited most
 		var driving = AddGroup( "NavGroupDriving" );
 
 		AddPage( driving, AppPage.RacingWheel, _racingWheelPage );
 		AddPage( driving, AppPage.SteeringEffects, _steeringEffectsPage );
 		AddPage( driving, AppPage.Pedals, _pedalsPage );
+		AddPage( driving, AppPage.GTensioner, _gTensionerPage );
+		AddPage( driving, AppPage.Sounds, _soundsPage );
 		AddPage( driving, AppPage.Accessibility, _accessibilityPage );
-
-		var rig = AddGroup( "NavGroupRigHardware" );
-
-		AddPage( rig, AppPage.GTensioner, _gTensionerPage );
-		AddPage( rig, AppPage.TyphoonWind, _typhoonWindPage );
-		AddPage( rig, AppPage.AdminBoxx, _adminBoxxPage, IsEnglish );
-
-		var soundAndVoice = AddGroup( "NavGroupSoundAndVoice" );
-
-		AddPage( soundAndVoice, AppPage.Sounds, _soundsPage );
-		AddPage( soundAndVoice, AppPage.Commentary, _commentary );
-		AddPage( soundAndVoice, AppPage.SpeechToText, _speechToTextPage );
 
 		var simAndApps = AddGroup( "NavGroupSimAndApps" );
 
 		AddPage( simAndApps, AppPage.Simulator, _simulatorPage );
 		AddPage( simAndApps, AppPage.GameBridge, _gameBridgePage );
 		AddPage( simAndApps, AppPage.Overlays, _overlaysPage );
-		AddPage( simAndApps, AppPage.TradingPaints, _tradingPaintsPage );
 		AddPage( simAndApps, AppPage.AppManager, _appManagerPage );
 
 		var profilesAndSettings = AddGroup( "NavGroupProfilesAndSettings" );
@@ -243,10 +200,6 @@ public partial class MairaNavigationSidebar : UserControl
 		AddPage( profilesAndSettings, AppPage.AppSettings, _appSettingsPage );
 
 		AddFooterPage( AppPage.Help, _helpPage );
-		AddFooterPage( AppPage.Contribute, _contributePage );
-		AddFooterPage( AppPage.Donate, _donatePage );
-
-#endif
 
 		UpdateMenuItemVisibility();
 
@@ -265,8 +218,7 @@ public partial class MairaNavigationSidebar : UserControl
 		app.Logger.WriteLine( "[MairaNavigationSidebar] <<< Initialize" );
 	}
 
-	// Rebuilds each group's visible items. Called when the language changes (AdminBoxx is English-only) and when
-	// the AdminBoxx build's developer pages are unlocked or locked.
+	// Rebuilds each group's visible items, for items whose visibility depends on settings.
 	public void UpdateMenuItemVisibility()
 	{
 		foreach ( var group in Groups )
@@ -337,13 +289,9 @@ public partial class MairaNavigationSidebar : UserControl
 			AppPage.SteeringEffects => "advanced/steering-effects/",
 			AppPage.Pedals => "advanced/pedals/",
 			AppPage.ControllerProfiles => "advanced/controller-profiles/",
-			AppPage.TyphoonWind => "advanced/typhoon-wind/",
 			AppPage.GTensioner => "advanced/g-tensioner/",
 			AppPage.Overlays => "advanced/overlays/",
 			AppPage.Sounds => "advanced/sounds/",
-			AppPage.Commentary => "advanced/commentary/",
-			AppPage.SpeechToText => "advanced/captions/",
-			AppPage.TradingPaints => "advanced/trading-paints/",
 			AppPage.Accessibility => "advanced/accessibility/",
 			AppPage.Simulator => "advanced/simulator/",
 			AppPage.GameBridge => "advanced/game-bridge/",

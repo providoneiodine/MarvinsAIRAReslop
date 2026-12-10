@@ -236,7 +236,7 @@ public partial class Settings
 
 	// The component prefixes every context-scoped settings property carries; used as the group label when the
 	// mappable action catalog does not cover the setting.
-	private static readonly string[] TuningProfileGroupPrefixes = [ "RacingWheel", "SteeringEffects", "Pedals", "TyphoonWind", "GTensioner" ];
+	private static readonly string[] TuningProfileGroupPrefixes = [ "RacingWheel", "SteeringEffects", "Pedals", "GTensioner" ];
 
 	private static TuningProfileBinding[]? _tuningProfileBindings = null;
 
