@@ -33,6 +33,8 @@ public class MairaMappableButton : MairaButton
 		{
 			instance.Key.IsMapped = instance.Key.HasAnyMappedButton();
 		}
+
+		MairaKnob.RefreshAllMappedStates();
 	}
 
 	#region User Control Events

@@ -7,6 +7,56 @@
              xmlns:controls="clr-namespace:MarvinsAIRARefactored.Controls"
              mc:Ignorable="d">
 
+    <UserControl.Resources>
+
+        <!-- the -/+ step buttons: full-height 44px targets that auto-repeat while held -->
+        <Style x:Key="KnobStepButtonStyle"
+               TargetType="RepeatButton">
+            <Setter Property="OverridesDefaultStyle"
+                    Value="True" />
+            <Setter Property="Focusable"
+                    Value="False" />
+            <Setter Property="IsTabStop"
+                    Value="False" />
+            <Setter Property="Width"
+                    Value="44" />
+            <Setter Property="Delay"
+                    Value="400" />
+            <Setter Property="Interval"
+                    Value="60" />
+            <Setter Property="Cursor"
+                    Value="Hand" />
+            <Setter Property="Foreground"
+                    Value="{DynamicResource Brush.Foreground.Secondary}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RepeatButton">
+                        <Border x:Name="Chrome"
+                                Background="Transparent">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+                                <Setter TargetName="Chrome"
+                                        Property="Background"
+                                        Value="{DynamicResource Brush.ListItem.Hover}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed"
+                                     Value="True">
+                                <Setter TargetName="Chrome"
+                                        Property="Background"
+                                        Value="{DynamicResource Brush.ListButton.Hover}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </UserControl.Resources>
+
     <Grid VerticalAlignment="Top">
 
         <Grid.Style>
@@ -28,6 +78,7 @@
 
         <TextBlock x:Name="Label_TextBlock"
                    Grid.Row="0"
+                   Margin="0,0,0,6"
                    Text="{Binding Label, ElementName=Root, FallbackValue='Wheel Force'}"
                    PreviewMouseRightButtonDown="Label_TextBlock_PreviewMouseRightButtonDown"
                    TextTrimming="CharacterEllipsis">
@@ -56,103 +107,146 @@
 
         </TextBlock>
 
-        <Grid Grid.Row="1">
+        <!-- Keep the field in LTR order regardless of UI direction: minus on the left, plus on the right and
+             drag right = increase, matching the mapped -/+ buttons on the wheel. -->
+        <Border x:Name="Field_Border"
+                Grid.Row="1"
+                Height="44"
+                MinWidth="180"
+                CornerRadius="6"
+                BorderThickness="1"
+                FlowDirection="LeftToRight"
+                Focusable="True"
+                FocusVisualStyle="{x:Null}"
+                Background="{DynamicResource Brush.Field.Background}"
+                PreviewKeyDown="Field_Border_PreviewKeyDown"
+                PreviewMouseWheel="Field_Border_PreviewMouseWheel">
 
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="BorderBrush"
+                            Value="{DynamicResource Brush.Border.Subtle}" />
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver"
+                                 Value="True">
+                            <Setter Property="BorderBrush"
+                                    Value="{DynamicResource Brush.Border.Hover}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocusWithin"
+                                 Value="True">
+                            <Setter Property="BorderBrush"
+                                    Value="{DynamicResource Brush.Accent}" />
+                        </Trigger>
+                        <DataTrigger Binding="{Binding IsDragging, ElementName=Root}"
+                                     Value="True">
+                            <Setter Property="BorderBrush"
+                                    Value="{DynamicResource Brush.Accent}" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
 
-            <TextBlock x:Name="Value_TextBlock"
-                       Style="{StaticResource MairaTextBlockStyle}"
-                       Grid.Column="0"
-                       FontSize="30"
-                       Foreground="{DynamicResource Brush.Accent}"
-                       Text="{Binding ValueString, ElementName=Root, FallbackValue='10.0 Nm'}"
-                       PreviewMouseLeftButtonDown="Value_TextBlock_PreviewMouseLeftButtonDown"
-                       PreviewMouseRightButtonDown="Value_TextBlock_PreviewMouseRightButtonDown"
-                       PreviewMouseRightButtonUp="Value_TextBlock_PreviewMouseRightButtonUp"
-                       MouseLeave="Value_TextBlock_MouseLeave" />
-
-            <TextBox x:Name="Value_TextBox"
-                     Style="{StaticResource MairaTextBoxStyle}"
-                     Grid.Column="0"
-                     FontSize="30"
-                     Foreground="{DynamicResource Brush.Accent}"
-                     CaretBrush="{DynamicResource Brush.Accent}"
-                     Background="Transparent"
-                     BorderThickness="0"
-                     Padding="0"
-                     VerticalContentAlignment="Center"
-                     Visibility="Collapsed"
-                     KeyDown="Value_TextBox_KeyDown"
-                     LostKeyboardFocus="Value_TextBox_LostKeyboardFocus" />
-
-            <Grid x:Name="Curve_Grid"
-                  Grid.Column="1"
-                  Margin="0,2,10,2"
-                  Visibility="Collapsed">
-
-                <Image x:Name="Curve_Image"
-                       Width="20"
-                       Height="20"
-                       RenderOptions.BitmapScalingMode="HighQuality"
-                       Margin="7,0" />
-
-                <Border CornerRadius="5"
-                        BorderThickness="2"
-                        BorderBrush="{DynamicResource Brush.Border.Active}" />
-
-            </Grid>
-
-            <!-- Keep the +/- button pill in LTR order regardless of UI direction: the glyphs are
-                 universal, the segmented end-cap artwork breaks when mirrored, and the middle drag
-                 gesture (drag right = increase) must stay consistent. -->
-            <Grid Grid.Column="2"
-                  FlowDirection="LeftToRight">
+            <Grid>
 
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
-                <controls:MairaMappableButton Grid.Column="0"
-                                              Icon="/MarvinsAIRARefactored;component/Artwork/Buttons/knob-minus.png"
-                                              IconWidth="32"
-                                              IconHeight="32"
-                                              DefaultFrame="/MarvinsAIRARefactored;component/Artwork/Buttons/knob-minus-default.png"
-                                              MappedFrame="/MarvinsAIRARefactored;component/Artwork/Buttons/knob-minus-mapped.png"
-                                              PressedFrame="/MarvinsAIRARefactored;component/Artwork/Buttons/knob-minus-pressed.png"
-                                              Click="Minus_MairaMappableButton_Click"
-                                              ButtonMappings="{Binding MinusButtonMappings, ElementName=Root}" />
+                <RepeatButton x:Name="Minus_Button"
+                              Grid.Column="0"
+                              Style="{StaticResource KnobStepButtonStyle}"
+                              Click="Minus_Button_Click"
+                              PreviewMouseRightButtonDown="Minus_Button_PreviewMouseRightButtonDown">
+                    <Path Data="M 0,0 L 14,0"
+                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RepeatButton}}"
+                          StrokeThickness="2"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round" />
+                </RepeatButton>
 
-                <controls:MairaButton x:Name="Middle_MairaButton"
-                                      Grid.Column="1"
-                                      Icon="/MarvinsAIRARefactored;component/Artwork/Buttons/drag.png"
-                                      IconWidth="52"
-                                      IconHeight="32"
-                                      DefaultFrame="/MarvinsAIRARefactored;component/Artwork/Buttons/knob-middle-default.png"
-                                      PressedFrame="/MarvinsAIRARefactored;component/Artwork/Buttons/knob-middle-pressed.png"
-                                      PreviewMouseLeftButtonDown="Middle_MairaButton_PreviewMouseLeftButtonDown"
-                                      PreviewMouseLeftButtonUp="Middle_MairaButton_PreviewMouseLeftButtonUp"
-                                      PreviewMouseMove="Middle_MairaButton_PreviewMouseMove"
-                                      LostMouseCapture="Middle_MairaButton_LostMouseCapture" />
+                <!-- press and drag anywhere in here to scrub the value; a click without dragging types a value -->
+                <Border x:Name="Value_Border"
+                        Grid.Column="1"
+                        Background="Transparent"
+                        BorderBrush="{DynamicResource Brush.Border.Subtle}"
+                        BorderThickness="1,0,1,0"
+                        Cursor="SizeWE"
+                        PreviewMouseLeftButtonDown="Value_Border_PreviewMouseLeftButtonDown"
+                        PreviewMouseMove="Value_Border_PreviewMouseMove"
+                        PreviewMouseLeftButtonUp="Value_Border_PreviewMouseLeftButtonUp"
+                        LostMouseCapture="Value_Border_LostMouseCapture"
+                        PreviewMouseRightButtonDown="Value_Border_PreviewMouseRightButtonDown"
+                        PreviewMouseRightButtonUp="Value_Border_PreviewMouseRightButtonUp"
+                        MouseLeave="Value_Border_MouseLeave">
 
-                <controls:MairaMappableButton Grid.Column="2"
-                                              Icon="/MarvinsAIRARefactored;component/Artwork/Buttons/knob-plus.png"
-                                              IconWidth="32"
-                                              IconHeight="32"
-                                              DefaultFrame="/MarvinsAIRARefactored;component/Artwork/Buttons/knob-plus-default.png"
-                                              MappedFrame="/MarvinsAIRARefactored;component/Artwork/Buttons/knob-plus-mapped.png"
-                                              PressedFrame="/MarvinsAIRARefactored;component/Artwork/Buttons/knob-plus-pressed.png"
-                                              Click="Plus_MairaMappableButton_Click"
-                                              ButtonMappings="{Binding PlusButtonMappings, ElementName=Root}" />
+                    <Grid>
+
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center">
+
+                            <TextBlock x:Name="Value_TextBlock"
+                                       Style="{StaticResource MairaTextBlockStyle}"
+                                       FontSize="22"
+                                       VerticalAlignment="Center"
+                                       Foreground="{DynamicResource Brush.Accent}"
+                                       Text="{Binding ValueString, ElementName=Root, FallbackValue='10.0 Nm'}" />
+
+                            <Grid x:Name="Curve_Grid"
+                                  Margin="10,0,0,0"
+                                  VerticalAlignment="Center"
+                                  Visibility="Collapsed">
+
+                                <Image x:Name="Curve_Image"
+                                       Width="20"
+                                       Height="20"
+                                       RenderOptions.BitmapScalingMode="HighQuality"
+                                       Margin="5,0" />
+
+                                <Border CornerRadius="4"
+                                        BorderThickness="1"
+                                        BorderBrush="{DynamicResource Brush.Border.Normal}" />
+
+                            </Grid>
+
+                        </StackPanel>
+
+                        <TextBox x:Name="Value_TextBox"
+                                 Style="{StaticResource MairaTextBoxStyle}"
+                                 FontSize="22"
+                                 Foreground="{DynamicResource Brush.Accent}"
+                                 CaretBrush="{DynamicResource Brush.Accent}"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 Padding="0"
+                                 Cursor="IBeam"
+                                 HorizontalContentAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 Visibility="Collapsed"
+                                 KeyDown="Value_TextBox_KeyDown"
+                                 LostKeyboardFocus="Value_TextBox_LostKeyboardFocus" />
+
+                    </Grid>
+
+                </Border>
+
+                <RepeatButton x:Name="Plus_Button"
+                              Grid.Column="2"
+                              Style="{StaticResource KnobStepButtonStyle}"
+                              Click="Plus_Button_Click"
+                              PreviewMouseRightButtonDown="Plus_Button_PreviewMouseRightButtonDown">
+                    <Path Data="M 0,7 L 14,7 M 7,0 L 7,14"
+                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RepeatButton}}"
+                          StrokeThickness="2"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round" />
+                </RepeatButton>
 
             </Grid>
 
-        </Grid>
+        </Border>
 
     </Grid>
 

@@ -24,6 +24,10 @@
     <!-- Navigation sidebar: a second neutral layer beside the page, and the selected page's row (MAIRA orange tint) -->
     <Color x:Key="Color.Background.Sidebar">#e6e6e6</Color>
     <SolidColorBrush x:Key="Brush.Background.Sidebar" Color="{StaticResource Color.Background.Sidebar}" />
+
+    <!-- recessed input fields (knobs) -->
+    <Color x:Key="Color.Field.Background">#fafafa</Color>
+    <SolidColorBrush x:Key="Brush.Field.Background" Color="{StaticResource Color.Field.Background}" />
     <Color x:Key="Color.Nav.Selected">#33ff5b2e</Color>
     <SolidColorBrush x:Key="Brush.Nav.Selected" Color="{StaticResource Color.Nav.Selected}" />
 
