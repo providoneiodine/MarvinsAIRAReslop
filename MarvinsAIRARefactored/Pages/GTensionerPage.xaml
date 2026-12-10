@@ -16,8 +16,7 @@
 
     <StackPanel>
 
-        <controls:MairaGroupBox Label="{Binding Localization[Connection]}"
-                                HelpTopic="advanced/g-tensioner/#connection">
+        <controls:MairaGroupBox Label="{Binding Localization[Connection]}">
 
             <StackPanel>
 
@@ -44,8 +43,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization[Calibration]}"
-                                HelpTopic="advanced/g-tensioner/#calibration">
+        <controls:MairaGroupBox Label="{Binding Localization[Calibration]}">
 
             <StackPanel>
 
@@ -121,8 +119,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization[AutoTune]}"
-                                HelpTopic="advanced/g-tensioner/#auto-tune">
+        <controls:MairaGroupBox Label="{Binding Localization[AutoTune]}">
 
             <Grid>
 
@@ -217,8 +214,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization[Surge]}"
-                                HelpTopic="advanced/g-tensioner/#surge">
+        <controls:MairaGroupBox Label="{Binding Localization[Surge]}">
 
             <Grid>
 
@@ -347,8 +343,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization[Sway]}"
-                                HelpTopic="advanced/g-tensioner/#sway">
+        <controls:MairaGroupBox Label="{Binding Localization[Sway]}">
 
             <Grid>
 
@@ -477,8 +472,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization[Heave]}"
-                                HelpTopic="advanced/g-tensioner/#heave">
+        <controls:MairaGroupBox Label="{Binding Localization[Heave]}">
 
             <Grid>
 
@@ -607,8 +601,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization[SeatOfPantsEffect]}"
-                                HelpTopic="advanced/g-tensioner/#seat-of-pants-effect">
+        <controls:MairaGroupBox Label="{Binding Localization[SeatOfPantsEffect]}">
 
             <Grid>
 
@@ -684,8 +677,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization[VibrationEffects]}"
-                                HelpTopic="advanced/g-tensioner/#vibration-effects">
+        <controls:MairaGroupBox Label="{Binding Localization[VibrationEffects]}">
 
             <Grid>
 
@@ -788,8 +780,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization[MotorOutput]}"
-                                HelpTopic="advanced/g-tensioner/#motor-output">
+        <controls:MairaGroupBox Label="{Binding Localization[MotorOutput]}">
 
             <Grid>
 

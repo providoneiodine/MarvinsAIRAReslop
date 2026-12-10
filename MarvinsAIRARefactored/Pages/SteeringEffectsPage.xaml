@@ -16,8 +16,7 @@
 
     <StackPanel>
 
-        <controls:MairaGroupBox Label="{Binding Localization[CalibrationFile]}"
-                                HelpTopic="advanced/steering-effects/#calibration-file">
+        <controls:MairaGroupBox Label="{Binding Localization[CalibrationFile]}">
 
             <StackPanel>
 
@@ -185,8 +184,7 @@
 
             <StackPanel Grid.Column="2">
 
-                <controls:MairaGroupBox Label="{Binding Localization[Understeer]}"
-                                        HelpTopic="advanced/steering-effects/#enable-thresholds">
+                <controls:MairaGroupBox Label="{Binding Localization[Understeer]}">
 
                     <Grid>
 
@@ -263,9 +261,7 @@
 
                 </controls:MairaGroupBox>
 
-
                 <controls:MairaGroupBox Label="{Binding Localization[UndersteerPedalVibrationEffect]}"
-                                        HelpTopic="advanced/steering-effects/#pedal-vibration-effect"
                                         Tag="Understeer">
 
                     <Grid>
@@ -357,8 +353,7 @@
 
             <StackPanel Grid.Column="2">
 
-                <controls:MairaGroupBox Label="{Binding Localization[Oversteer]}"
-                                        HelpTopic="advanced/steering-effects/#enable-thresholds">
+                <controls:MairaGroupBox Label="{Binding Localization[Oversteer]}">
 
                     <Grid>
 
@@ -435,9 +430,7 @@
 
                 </controls:MairaGroupBox>
 
-
                 <controls:MairaGroupBox Label="{Binding Localization[OversteerPedalVibrationEffect]}"
-                                        HelpTopic="advanced/steering-effects/#pedal-vibration-effect"
                                         Tag="Oversteer">
 
                     <Grid>
@@ -529,8 +522,7 @@
 
             <StackPanel Grid.Column="2">
 
-                <controls:MairaGroupBox Label="{Binding Localization[SeatOfPants]}"
-                                        HelpTopic="advanced/steering-effects/#enable-thresholds">
+                <controls:MairaGroupBox Label="{Binding Localization[SeatOfPants]}">
 
                     <Grid>
 
@@ -593,9 +585,7 @@
 
                 </controls:MairaGroupBox>
 
-
                 <controls:MairaGroupBox Label="{Binding Localization[SeatOfPantsPedalVibrationEffect]}"
-                                        HelpTopic="advanced/steering-effects/#pedal-vibration-effect"
                                         Tag="SeatOfPants">
 
                     <Grid>
@@ -650,8 +640,7 @@
 
         </Grid>
 
-        <controls:MairaGroupBox Label="{Binding Localization[PrivateMessages]}"
-                                HelpTopic="advanced/steering-effects/#private-messages">
+        <controls:MairaGroupBox Label="{Binding Localization[PrivateMessages]}">
 
             <Grid>
 
@@ -671,8 +660,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization[ShareSteeringEffects]}"
-                                HelpTopic="advanced/steering-effects/#share-per-car-settings">
+        <controls:MairaGroupBox Label="{Binding Localization[ShareSteeringEffects]}">
 
             <StackPanel>
 
@@ -703,8 +691,7 @@
         </controls:MairaGroupBox>
 
         <controls:MairaGroupBox x:Name="Calibration_MairaGroupBox"
-                                Label="{Binding Localization[Calibration]}"
-                                HelpTopic="advanced/steering-effects/#calibration">
+                                Label="{Binding Localization[Calibration]}">
 
             <StackPanel>
 

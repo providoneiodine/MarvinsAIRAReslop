@@ -81,12 +81,9 @@ public partial class MairaNavigationSidebar : UserControl
 	}
 
 	public ObservableCollection<NavGroup> Groups { get; } = [];
-	public ObservableCollection<NavItem> FooterItems { get; } = [];
 
-	private readonly List<NavItem> _footerAllItems = [];
-
-	private IEnumerable<NavItem> AllPossibleItems => Groups.SelectMany( group => group.AllItems ).Concat( _footerAllItems );
-	private IEnumerable<NavItem> AllVisibleItems => Groups.SelectMany( group => group.Items ).Concat( FooterItems );
+	private IEnumerable<NavItem> AllPossibleItems => Groups.SelectMany( group => group.AllItems );
+	private IEnumerable<NavItem> AllVisibleItems => Groups.SelectMany( group => group.Items );
 
 	private NavItem? _selectedItem = null;
 	private ScrollViewer? _contentScrollViewer = null;
@@ -154,11 +151,6 @@ public partial class MairaNavigationSidebar : UserControl
 		group.AllItems.Add( new NavItem { LocalizationKey = localizationKey, OnInvoke = onInvoke } );
 	}
 
-	private void AddFooterPage( AppPage appPage, UserControl pageUserControl )
-	{
-		_footerAllItems.Add( new NavItem { AppPage = appPage, PageUserControl = pageUserControl } );
-	}
-
 	// The tuning profiles manager is a modal window rather than a page; the status bar opens the same window.
 	private static void OpenTuningProfilesWindow()
 	{
@@ -199,8 +191,6 @@ public partial class MairaNavigationSidebar : UserControl
 		AddPage( profilesAndSettings, AppPage.ControllerProfiles, _controllerProfilesPage );
 		AddPage( profilesAndSettings, AppPage.AppSettings, _appSettingsPage );
 
-		AddFooterPage( AppPage.Help, _helpPage );
-
 		UpdateMenuItemVisibility();
 
 		// action items are not pages, so they can never be the page the app starts on
@@ -225,8 +215,6 @@ public partial class MairaNavigationSidebar : UserControl
 		{
 			Rebuild( group.Items, group.AllItems );
 		}
-
-		Rebuild( FooterItems, _footerAllItems );
 
 		static void Rebuild( ObservableCollection<NavItem> shown, List<NavItem> all )
 		{
@@ -278,27 +266,6 @@ public partial class MairaNavigationSidebar : UserControl
 
 		SelectedAppPageText = localization[ GetLocalizationKey( SelectedAppPage ) ];
 
-		Classes.HelpService.SetHelpTopic( App.Instance!.MainWindow, GetHelpTopicForAppPage( SelectedAppPage ) );
-	}
-
-	private static string? GetHelpTopicForAppPage( AppPage appPage )
-	{
-		return appPage switch
-		{
-			AppPage.RacingWheel => "advanced/racing-wheel/",
-			AppPage.SteeringEffects => "advanced/steering-effects/",
-			AppPage.Pedals => "advanced/pedals/",
-			AppPage.ControllerProfiles => "advanced/controller-profiles/",
-			AppPage.GTensioner => "advanced/g-tensioner/",
-			AppPage.Overlays => "advanced/overlays/",
-			AppPage.Sounds => "advanced/sounds/",
-			AppPage.Accessibility => "advanced/accessibility/",
-			AppPage.Simulator => "advanced/simulator/",
-			AppPage.GameBridge => "advanced/game-bridge/",
-			AppPage.AppManager => "advanced/app-manager/",
-			AppPage.AppSettings => "advanced/app-settings/",
-			_ => null
-		};
 	}
 
 	#endregion

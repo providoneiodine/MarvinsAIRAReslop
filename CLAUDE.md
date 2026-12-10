@@ -91,7 +91,6 @@ The post-build step copies several asset folders (sounds, recordings, calibratio
 | `CsvHelper` (33.1.0) | CSV reading/writing (calibration data, recordings) |
 | `Newtonsoft.Json` (13.0.4) | JSON serialization (cloud service responses) |
 | `OpenMacroBoard.SDK` + `StreamDeckSharp` (6.1.0) | Elgato Stream Deck integration |
-| `Microsoft.Web.WebView2` (1.0.4078.44) | Embedded Chromium browser (help window) |
 | `Microsoft.Windows.CsWin32` (0.3.287) | Source-generated P/Invoke wrappers (referenced by the `MarvinsAIRARefactored.Win32` companion project) |
 | `System.IO.Ports` (10.0.10) | USB serial communication (G Tensioner, SBT) |
 | `System.Management` (10.0.10) | WMI queries (device enumeration) |
@@ -183,16 +182,15 @@ All paths are relative to the nested project folder `MarvinsAIRARefactored/` (se
 | `SimulatorPage` | `Simulator.cs`, `Telemetry.cs` |
 | `OverlaysPage` | overlay windows in `Windows/` |
 | `AppSettingsPage` | `Settings.cs`, `SettingsFile.cs` |
-| `HelpPage` | `CloudService.cs`, `HelpService.cs` |
 
 ### `Windows/` — top-level windows & overlays
-`MainWindow` is the shell; `StartupWindow` shows during launch. Overlays: `GapMonitorWindow`, `DeltaMonitorWindow`, `GripOMeterWindow`, `CursorCountdownOverlay`, plus `OverlaySettingsWindow` for configuring them. Dialogs/wizards: `WizardWindow`, `ErrorWindow`, `HelpWindow`, `PickProcessWindow`, `NewVersionAvailableWindow`, `RunInstallerWindow`, `UpdateButtonMappingsWindow`, `UpdateContextSwitchesWindow`, `NewControllerProfileWindow`, `RenameControllerProfileWindow`, `DeleteControllerProfileWindow`.
+`MainWindow` is the shell; `StartupWindow` shows during launch. Overlays: `GapMonitorWindow`, `DeltaMonitorWindow`, `GripOMeterWindow`, `CursorCountdownOverlay`, plus `OverlaySettingsWindow` for configuring them. Dialogs/wizards: `WizardWindow`, `ErrorWindow`, `PickProcessWindow`, `NewVersionAvailableWindow`, `RunInstallerWindow`, `UpdateButtonMappingsWindow`, `UpdateContextSwitchesWindow`, `NewControllerProfileWindow`, `RenameControllerProfileWindow`, `DeleteControllerProfileWindow`.
 
 ### `Controls/` — custom `Maira*` controls (use these, never raw WPF equivalents)
 `MairaButton`, `MairaComboBox`, `MairaTextBox`, `MairaSwitch`, `MairaMappableSwitch`, `MairaKnob`, `MairaTriangleBalance`, `MairaProgressBar`, `MairaExpander`, `MairaGroupBox`, `MairaTabItem`, `MairaStatusBar`, `MairaButtonMapping`, `MairaMappableButton`, `MairaNavigationSidebar`.
 
 ### `Classes/` — helpers & data types
-Math/signal: `MathZ.cs`, `RlsWheelVelocityPredictor.cs`. Audio: `CachedSound.cs`, `CachedSoundPlayer.cs`. Recording: `Recording.cs`, `RecordingData.cs`. Serialization: `Serializer.cs`, `SerializableDictionary.cs`. Graph: `GraphBase.cs`. Input/mapping: `ButtonMappings.cs`, `MappableActionCatalog.cs`, `ControllerProfile.cs`. Windows/overlays: `WindowScaler.cs`, `OverlayWindowMover.cs`, `OverlayWindowScaler.cs`. App manager: `AppManagerEntry.cs`, `AppManagerStartEntryViewModel.cs`. Logitech wheel (rev lights / TrueForce): `HidDeviceHelper.cs`, `LogitechRevLightChannel.cs`, `LogitechTrueforceChannel.cs`, `LogitechTrueforceInitData.cs`. Hardware/util: `UsbSerialPortHelper.cs`, `CpuAffinityHelper.cs`, `HelpService.cs`, `TextBoxBehaviors.cs`, `TradingPaintsXML.cs`, `Color.cs`, `Misc.cs`.
+Math/signal: `MathZ.cs`, `RlsWheelVelocityPredictor.cs`. Audio: `CachedSound.cs`, `CachedSoundPlayer.cs`. Recording: `Recording.cs`, `RecordingData.cs`. Serialization: `Serializer.cs`, `SerializableDictionary.cs`. Graph: `GraphBase.cs`. Input/mapping: `ButtonMappings.cs`, `MappableActionCatalog.cs`, `ControllerProfile.cs`. Windows/overlays: `WindowScaler.cs`, `OverlayWindowMover.cs`, `OverlayWindowScaler.cs`. App manager: `AppManagerEntry.cs`, `AppManagerStartEntryViewModel.cs`. Logitech wheel (rev lights / TrueForce): `HidDeviceHelper.cs`, `LogitechRevLightChannel.cs`, `LogitechTrueforceChannel.cs`, `LogitechTrueforceInitData.cs`. Hardware/util: `UsbSerialPortHelper.cs`, `CpuAffinityHelper.cs`, `TextBoxBehaviors.cs`, `Color.cs`, `Misc.cs`.
 
 ### `Themes/`
 `DarkTheme.xaml`, `LightTheme.xaml`, `Generic.xaml`, plus per-control theme resources.

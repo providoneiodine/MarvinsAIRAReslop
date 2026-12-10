@@ -16,8 +16,7 @@
 
     <StackPanel>
 
-        <controls:MairaGroupBox Label="{Binding Localization[AllOverlays]}"
-                                HelpTopic="advanced/overlays/#all-overlays">
+        <controls:MairaGroupBox Label="{Binding Localization[AllOverlays]}">
 
             <StackPanel>
 
@@ -51,8 +50,7 @@
         </controls:MairaGroupBox>
 
         <controls:MairaGroupBox x:Name="GapMonitor_MairaGroupBox"
-                                Label="{Binding Localization[GapMonitor]}"
-                                HelpTopic="advanced/overlays/#gap-monitor">
+                                Label="{Binding Localization[GapMonitor]}">
 
             <StackPanel>
 
@@ -68,8 +66,7 @@
         </controls:MairaGroupBox>
 
         <controls:MairaGroupBox x:Name="DeltaMonitor_MairaGroupBox"
-                                Label="{Binding Localization[DeltaMonitor]}"
-                                HelpTopic="advanced/overlays/#delta-monitor">
+                                Label="{Binding Localization[DeltaMonitor]}">
 
             <StackPanel>
 
@@ -85,8 +82,7 @@
         </controls:MairaGroupBox>
 
         <controls:MairaGroupBox x:Name="GripOMeter_MairaGroupBox"
-                                Label="{Binding Localization[GripOMeter]}"
-                                HelpTopic="advanced/overlays/#grip-o-meter">
+                                Label="{Binding Localization[GripOMeter]}">
 
             <StackPanel>
 
@@ -102,8 +98,7 @@
         </controls:MairaGroupBox>
 
         <controls:MairaGroupBox x:Name="Graph_MairaGroupBox"
-                                Label="{Binding Localization[Graph]}"
-                                HelpTopic="advanced/overlays/#graph">
+                                Label="{Binding Localization[Graph]}">
 
             <StackPanel>
 

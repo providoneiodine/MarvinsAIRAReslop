@@ -80,7 +80,6 @@ The pattern is MVVM-flavored, with a single shared view model, service-locator a
 | SharpDX.DirectInput | Racing wheel / joystick input and force feedback |
 | FMOD | Audio playback |
 | OpenMacroBoard.SDK + StreamDeckSharp | Elgato Stream Deck integration |
-| Microsoft.Web.WebView2 | Embedded browser (help window) |
 | Microsoft.Windows.CsWin32 | Source-generated P/Invoke wrappers |
 | vJoy | Virtual joystick output |
 | SimagicHPR | Simagic HPR pedal haptics |

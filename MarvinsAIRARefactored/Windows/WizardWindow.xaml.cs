@@ -382,11 +382,6 @@ public partial class WizardWindow : Window
 		App.Instance!.SettingsFile.QueueForSerialization = true;
 	}
 
-	private void DocumentationLink_Click( object sender, RoutedEventArgs e )
-	{
-		Classes.HelpService.ExecuteOpenHelp( "basic/common-controls/" );
-	}
-
 	private void Close_MairaButton_Click( object sender, RoutedEventArgs e )
 	{
 		var settings = MarvinsAIRARefactored.DataContext.DataContext.Instance.Settings;

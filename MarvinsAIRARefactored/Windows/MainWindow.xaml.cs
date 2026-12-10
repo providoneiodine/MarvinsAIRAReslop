@@ -28,7 +28,7 @@ public partial class MainWindow : Window
 {
 	public enum AppPage
 	{
-		Help,
+		Help, // retired
 		RacingWheel,
 		SteeringEffects,
 		Pedals,
@@ -53,11 +53,10 @@ public partial class MainWindow : Window
 	};
 
 	// Pages that no longer exist stay in AppPage so settings files that saved one as the default page still load.
-	public static bool IsRetiredAppPage( AppPage appPage ) => appPage is AppPage.TyphoonWind or AppPage.AdminBoxx or AppPage.TrophyBoxx or AppPage.SpeechToText or AppPage.Commentary or AppPage.TradingPaints or AppPage.Graph or AppPage.Contribute or AppPage.Donate;
+	public static bool IsRetiredAppPage( AppPage appPage ) => appPage is AppPage.Help or AppPage.TyphoonWind or AppPage.AdminBoxx or AppPage.TrophyBoxx or AppPage.SpeechToText or AppPage.Commentary or AppPage.TradingPaints or AppPage.Graph or AppPage.Contribute or AppPage.Donate;
 
 	private const int UpdateInterval = 6;
 
-	public static readonly HelpPage _helpPage = new();
 	public static readonly RacingWheelPage _racingWheelPage = new();
 	public static readonly SteeringEffectsPage _steeringEffectsPage = new();
 	public static readonly PedalsPage _pedalsPage = new();
@@ -664,11 +663,6 @@ public partial class MainWindow : Window
 		{
 			_overlaysPage.ScrollToSection( AppPage_ScrollViewer, section );
 		} );
-	}
-
-	private void OpenHelp_Executed( object sender, ExecutedRoutedEventArgs e )
-	{
-		HelpService.ExecuteOpenHelp( e.Parameter );
 	}
 
 	public void Tick( App app )

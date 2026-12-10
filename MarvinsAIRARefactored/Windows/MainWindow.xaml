@@ -34,19 +34,11 @@
         <ResourceDictionary>
 
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/MarvinsAIRARefactored;component/Themes/SharedHelpIcon.xaml" />
             </ResourceDictionary.MergedDictionaries>
-
-            <converters:HelpIconVisibilityConverter x:Key="HelpIconVisibility" />
 
         </ResourceDictionary>
 
     </Window.Resources>
-
-    <Window.CommandBindings>
-        <CommandBinding Command="{x:Static classes:HelpService.OpenHelpCommand}"
-                        Executed="OpenHelp_Executed" />
-    </Window.CommandBindings>
 
     <Grid x:Name="Grid">
 
@@ -91,21 +83,6 @@
                            VerticalAlignment="Center"
                            TextTrimming="CharacterEllipsis"
                            Text="{Binding ElementName=NavigationSidebar, Path=SelectedAppPageText, Mode=OneWay}" />
-
-                <Button Grid.Column="1"
-                        Style="{StaticResource HelpIconCommandMixin}"
-                        CommandParameter="{Binding ElementName=Root, Path=(classes:HelpService.HelpTopic)}"
-                        VerticalAlignment="Center"
-                        Margin="12,0,0,0">
-
-                    <Button.Visibility>
-                        <MultiBinding Converter="{StaticResource HelpIconVisibility}">
-                            <Binding ElementName="Root"
-                                     Path="(classes:HelpService.HelpTopic)" />
-                        </MultiBinding>
-                    </Button.Visibility>
-
-                </Button>
 
                 <controls:MairaStatusBar x:Name="StatusBar"
                                          Grid.Column="3"

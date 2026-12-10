@@ -16,8 +16,7 @@
 
     <StackPanel>
 
-        <controls:MairaGroupBox Label="{Binding Localization[Games]}"
-                                HelpTopic="advanced/game-bridge/">
+        <controls:MairaGroupBox Label="{Binding Localization[Games]}">
 
             <StackPanel>
 
@@ -140,8 +139,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization[VJoy]}"
-                                HelpTopic="advanced/game-bridge/#vjoy">
+        <controls:MairaGroupBox Label="{Binding Localization[VJoy]}">
 
             <StackPanel>
 

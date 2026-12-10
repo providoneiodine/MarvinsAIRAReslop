@@ -188,18 +188,6 @@
 
         <DockPanel LastChildFill="True">
 
-            <!-- help and support live at the bottom, out of the way of the pages used while driving -->
-            <Border DockPanel.Dock="Bottom"
-                    BorderBrush="{DynamicResource Brush.Border.Subtle}"
-                    BorderThickness="0,1,0,0"
-                    Padding="0,10">
-
-                <ItemsControl ItemsSource="{Binding FooterItems, ElementName=Root}"
-                              ItemTemplate="{StaticResource NavItemTemplate}"
-                              Focusable="False" />
-
-            </Border>
-
             <ScrollViewer VerticalScrollBarVisibility="Auto"
                           HorizontalScrollBarVisibility="Disabled"
                           Focusable="False"

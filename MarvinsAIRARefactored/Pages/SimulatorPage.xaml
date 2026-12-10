@@ -36,10 +36,7 @@
                 <ResourceDictionary>
 
                     <ResourceDictionary.MergedDictionaries>
-                        <ResourceDictionary Source="/MarvinsAIRARefactored;component/Themes/SharedHelpIcon.xaml" />
                     </ResourceDictionary.MergedDictionaries>
-
-                    <converters:HelpIconVisibilityConverter x:Key="HelpIconVisibility" />
 
                     <Style TargetType="{x:Type controls:MairaTabItem}">
 
@@ -75,26 +72,6 @@
                                                               HorizontalAlignment="Center"
                                                               RecognizesAccessKey="True" />
 
-                                            <Button Grid.Column="2"
-                                                    Style="{StaticResource HelpIconCommandMixin}"
-                                                    CommandParameter="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=HelpTopic}"
-                                                    VerticalAlignment="Center"
-                                                    Margin="6,0,0,0"
-                                                    Panel.ZIndex="2">
-
-                                                <Button.Visibility>
-
-                                                    <MultiBinding Converter="{StaticResource HelpIconVisibility}">
-
-                                                        <Binding RelativeSource="{RelativeSource TemplatedParent}"
-                                                                 Path="HelpTopic" />
-
-                                                    </MultiBinding>
-
-                                                </Button.Visibility>
-
-                                            </Button>
-
                                         </Grid>
 
                                     </Border>
@@ -128,8 +105,7 @@
             </TabControl.Resources>
 
             <controls:MairaTabItem x:Name="HeaderData_TabItem"
-                                  Header="{Binding Localization[HeaderData]}"
-                                  HelpTopic="advanced/simulator/#header-data">
+                                  Header="{Binding Localization[HeaderData]}">
 
                 <Grid Margin="0,40,0,0">
 
@@ -156,8 +132,7 @@
             </controls:MairaTabItem>
 
             <controls:MairaTabItem x:Name="SessionInfo_TabItem"
-                                  Header="{Binding Localization[SessionInformation]}"
-                                  HelpTopic="advanced/simulator/#session-information">
+                                  Header="{Binding Localization[SessionInformation]}">
 
                 <Grid Margin="0,40,0,0">
 
@@ -184,8 +159,7 @@
             </controls:MairaTabItem>
 
             <controls:MairaTabItem x:Name="TelemetryData_TabItem"
-                                  Header="{Binding Localization[TelemetryData]}"
-                                  HelpTopic="advanced/simulator/#telemetry-data">
+                                  Header="{Binding Localization[TelemetryData]}">
 
                 <Grid Margin="0,40,0,0">
 

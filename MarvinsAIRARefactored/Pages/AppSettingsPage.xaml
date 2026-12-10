@@ -16,8 +16,7 @@
 
     <StackPanel>
 
-        <controls:MairaGroupBox Label="{Binding Localization[Language]}"
-                                HelpTopic="advanced/app-settings/#language">
+        <controls:MairaGroupBox Label="{Binding Localization[Language]}">
 
             <Grid>
 
@@ -39,8 +38,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization[DefaultPage]}"
-                                HelpTopic="advanced/app-settings/#default-page">
+        <controls:MairaGroupBox Label="{Binding Localization[DefaultPage]}">
 
             <Grid>
 
@@ -61,8 +59,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization[AppWindow]}"
-                                HelpTopic="advanced/app-settings/#app-window">
+        <controls:MairaGroupBox Label="{Binding Localization[AppWindow]}">
 
             <Grid>
 
@@ -155,8 +152,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization[CloudService]}"
-                                HelpTopic="advanced/app-settings/#cloud-service">
+        <controls:MairaGroupBox Label="{Binding Localization[CloudService]}">
 
             <StackPanel>
 
@@ -219,8 +215,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization[CPUAffinity]}"
-                                HelpTopic="advanced/app-settings/#cpu-affinity">
+        <controls:MairaGroupBox Label="{Binding Localization[CPUAffinity]}">
 
             <UniformGrid x:Name="CpuAffinityPanel"
                          Columns="4">
@@ -231,8 +226,7 @@
 
         </controls:MairaGroupBox>
 
-        <controls:MairaGroupBox Label="{Binding Localization[Miscellaneous]}"
-                                HelpTopic="advanced/app-settings/#miscellaneous">
+        <controls:MairaGroupBox Label="{Binding Localization[Miscellaneous]}">
 
             <Grid>
 

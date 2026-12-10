@@ -7,8 +7,7 @@ namespace MarvinsAIRARefactored.Classes;
 // Scales an app dialog window's content to follow the global AppUIScale setting, the same way MainWindow does.
 //
 // Overlay windows are intentionally NOT scaled through here -- they have their own independent per-overlay
-// scale control. The Help window is also excluded because it hosts a WebView2 (the browser has its own
-// content zoom and does not survive a WPF LayoutTransform cleanly), as is the startup splash.
+// scale control. The startup splash is excluded too.
 //
 // A Window cannot carry a LayoutTransform itself, so we transform its root content element instead. For the
 // (typical) non-resizable dialogs the window is switched to size-to-content, letting the window chrome
